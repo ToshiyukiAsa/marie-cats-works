@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マリーと時計職人の家</title>
+<meta name="description" content="猫のマリーと一緒に、時計職人の家から脱出する短編ポイント＆クリック脱出ゲーム。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <section id="title" class="screen">
+    <div id="titleArt" class="art-bg"></div>
+    <div class="title-card">
+      <small>Marie Cats Works</small>
+      <h1 id="tTitle"></h1>
+      <p id="tSub" class="sub"></p>
+      <div class="menu">
+        <button id="btnNew" class="btn primary"></button>
+        <button id="btnCont" class="btn" hidden></button>
+        <button id="btnLang" class="btn ghost"></button>
+      </div>
+      <p id="tNote" class="note"></p>
+    </div>
+  </section>
+
+  <section id="intro" class="screen">
+    <div class="intro-card"><div id="introText"></div><button id="btnStart" class="btn primary"></button></div>
+  </section>
+
+  <section id="game" class="screen">
+    <div id="scene"></div>
+    <div class="hud-top">
+      <div id="roomName" class="room-name"></div>
+      <div class="hud-btns">
+        <button id="btnHint" class="hud-btn wide"><span class="ico" id="hintIco"></span><span id="hintBtnLabel"></span></button>
+        <button id="btnSound" class="hud-btn"></button>
+        <button id="btnHome" class="hud-btn"></button>
+      </div>
+    </div>
+    <button id="navL" class="nav left" aria-label="←"></button>
+    <button id="navR" class="nav right" aria-label="→"></button>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <div id="inv" class="inv"></div>
+
+    <div id="view" class="overlay">
+      <div class="panel">
+        <div id="viewTitle" class="panel-title"></div>
+        <div id="viewBody" class="view-body"></div>
+        <button id="viewClose" class="btn small"></button>
+      </div>
+    </div>
+
+    <div id="hint" class="overlay">
+      <div class="panel hint-panel">
+        <div id="hintTitle" class="panel-title"></div>
+        <div id="hintBody" class="hint-body"></div>
+        <div class="hint-foot"><span id="hintCount"></span><span class="grow"></span><button id="hintMore" class="btn small"></button><button id="hintClose" class="btn small ghost"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ending" class="screen">
+    <div class="end-card">
+      <div id="endArt"></div>
+      <h2 id="endTitle"></h2>
+      <div id="endText"></div>
+      <div id="endStats" class="stats"></div>
+      <p id="endThanks" class="note"></p>
+      <button id="btnAgain" class="btn primary"></button>
+    </div>
+  </section>
+</div>
+<noscript>このゲームを遊ぶにはJavaScriptを有効にしてください。 / Please enable JavaScript to play.</noscript>
+<script src="strings.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script>
+  document.getElementById('hintIco').innerHTML = ART.UI.hint;
+  document.getElementById('btnHome').innerHTML = ART.UI.home;
+  document.getElementById('navL').innerHTML = ART.UI.left;
+  document.getElementById('navR').innerHTML = ART.UI.right;
+</script>
+</body>
+</html>
