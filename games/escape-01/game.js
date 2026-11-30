@@ -446,7 +446,7 @@
     $('#endText').innerHTML = t.end.map(p => `<p>${esc(p)}</p>`).join('');
     $('#endStats').innerHTML = `<div><span>${esc(t.time)}</span><b>${min}:${String(sec).padStart(2, '0')}</b></div><div><span>${esc(t.hintsUsed)}</span><b>${S.hints}</b></div><div><span>${esc(t.rank)}</span><b class="rank">${rank}</b></div>`;
     $('#endThanks').textContent = t.thanks; $('#btnAgain').textContent = t.again;
-    sfx.ok(); setTimeout(sfx.meow, 500);
+    sfx.ok(); setTimeout(sfx.meow, 500); setTimeout(() => { if ($('#ending').classList.contains('on')) playTune(); }, 1200);
     stopAmbience();
     show('ending');
     return true;

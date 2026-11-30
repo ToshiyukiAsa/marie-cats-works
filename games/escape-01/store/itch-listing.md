@@ -1,16 +1,16 @@
-# itch.io 掲載用データ：マリーと時計職人の家（v1.3）
+# itch.io 掲載用データ：マリーと時計職人の家（v1.4）
 
 ## 1. 設定画面に入れる値（トシくん用メモ）
 | 項目 | 入れる値 |
 |---|---|
 | Title | Marie and the Clockmaker's House |
 | Project URL | marie-clockmaker（例。空いていなければ変更） |
-| Short description / tagline | A cozy 20-minute escape room with a cat. Solve the clockmaker's puzzles and get outside with Marie. |
+| Short description / tagline | A cozy 10–20 minute escape room with a cat. Solve the clockmaker's puzzles and get outside with Marie. |
 | Classification | Games |
 | Kind of project | HTML |
 | Release status | Released |
-| Pricing | Donate（無料で遊べて寄付も受け付ける。評価担当の推奨: 最低$0の任意額。$2.99の固定価格は非推奨）※HTML5版は寄付のみ受け付ける仕様（itch.io公式ドキュメント） |
-| Uploads | `marie-clockmaker-web-v1.3.zip` をアップロードし「This file will be played in the browser」にチェック |
+| Pricing | Donate（無料で遊べて寄付も受け付ける。評価担当の推奨: 最低$0の任意額。$2.99の固定価格は非推奨）※HTML5版は寄付のみ受け付ける仕様（出典: https://itch.io/docs/creators/html5 ） |
+| Uploads | `marie-clockmaker-web-v1.4.zip` をアップロードし「This file will be played in the browser」にチェック |
 | Embed options | Embed in page／Viewport 1280 × 720／Fullscreen button: ON／Mobile friendly: OFF（PC向け） |
 | Genre | Puzzle |
 | Tags | escape-room, point-and-click, cats, short, cozy, puzzle, 2d, singleplayer |
