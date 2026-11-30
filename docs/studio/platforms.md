@@ -10,6 +10,9 @@
 | 2 | Microsoft Store | Windows版(PWA可) | 個人の開発者登録が無料(2025-09〜)。Windows版の無料出品先 | 無料 |
 | 4 | Epic Games Store | Steam版と同じもの | 1作品あたり年間売上$100万までは手数料0%(Epic公式) | 1作品$100・返金なし(二次情報) |
 
+## itch.io の価格の注意（2026-11-30 公式ドキュメントで確認）
+ブラウザで遊べるHTML5版は寄付しか受け付けられない。固定価格で売る作品は「Kind of Game」を「Downloadable」にして、ダウンロード版(ZIP)として販売する。ブラウザ版は無料デモとして別ページか同じページで公開する。出典: https://itch.io/docs/creators/html5
+
 ## 選定基準
 1. 初期費用ゼロで始められる(itch.io・Game Jolt・CrazyGames・MS Store)
 2. HTML5を作り直さずに出せる
