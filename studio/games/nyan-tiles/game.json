@@ -1,0 +1,31 @@
+{
+  "id": "nyan-tiles",
+  "version": "0.1.0",
+  "genre": "puzzle",
+  "title": {
+    "ja": "にゃんタイル",
+    "en": "Nyan Tiles"
+  },
+  "description": {
+    "ja": "スライドとライト消しの2種のパズル、全8ステージ。",
+    "en": "Two kinds of grid puzzles across 8 stages."
+  },
+  "tags": [
+    "puzzle",
+    "casual",
+    "relaxing"
+  ],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "status": "sample",
+  "price": "free",
+  "targets": [
+    "itch",
+    "crazygames",
+    "msstore"
+  ],
+  "contentNotes": [],
+  "credits": "Marie Cats Works (all code, art and sound generated in-engine)"
+}

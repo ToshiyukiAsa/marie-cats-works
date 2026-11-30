@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marie Cats Works Studio</title>
+<link rel="stylesheet" href="engine/mcw.css">
+<style>
+  html,body{overflow:auto}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 16px 48px}
+  h1{font-size:26px;margin:4px 0 4px} .lead{color:var(--muted);margin:0 0 20px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .card{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+    text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff}
+  .ic svg{width:24px;height:24px}
+  .card b{font-size:15px} .card p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+  .tag{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mcw-studio">Marie Cats Works</div>
+  <h1>Game Studio</h1>
+  <p class="lead">共通エンジン＋ジャンル部品で作った作品一覧（開発・確認用）。 / Games built on the shared engine and genre modules.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script src="engine/mcw-core.js"></script>
+<script src="games/catalog.js"></script>
+<script>
+  const color = { puzzle: '#6c63ff', escape: '#c58b4c', spotdiff: '#f06292', story: '#b71c1c', task: '#26a69a' };
+  const name = { puzzle: 'Puzzle', escape: 'Escape', spotdiff: 'Spot the difference', story: 'Story / Horror', task: 'Task / Cleaning' };
+  const ja = (navigator.language || 'ja').startsWith('ja');
+  const g = document.getElementById('grid');
+  (window.MCW_CATALOG || []).forEach((x) => {
+    const a = document.createElement('a'); a.className = 'card'; a.href = 'games/' + x.id + '/index.html';
+    a.innerHTML = '<div class="ic" style="background:' + (color[x.genre] || '#5b6cff') + '">' + MCW.icon(MCW.genreIcon[x.genre]) + '</div>' +
+      '<span class="tag"></span><b></b><p></p>';
+    a.querySelector('.tag').textContent = name[x.genre] + ' · v' + x.version + ' · ' + x.status;
+    a.querySelector('b').textContent = ja ? x.title.ja : x.title.en;
+    a.querySelector('p').textContent = ja ? x.description.ja : x.description.en;
+    g.appendChild(a);
+  });
+</script>
+</body>
+</html>

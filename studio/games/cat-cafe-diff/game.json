@@ -1,0 +1,31 @@
+{
+  "id": "cat-cafe-diff",
+  "version": "0.1.0",
+  "genre": "spotdiff",
+  "title": {
+    "ja": "ねこカフェ間違い探し",
+    "en": "Cat Café Differences"
+  },
+  "description": {
+    "ja": "左右の絵の違いを探す、全6ステージ。",
+    "en": "Spot the differences across 6 stages."
+  },
+  "tags": [
+    "spot-the-difference",
+    "casual",
+    "cats"
+  ],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "status": "sample",
+  "price": "free",
+  "targets": [
+    "itch",
+    "crazygames",
+    "msstore"
+  ],
+  "contentNotes": [],
+  "credits": "Marie Cats Works (all code, art and sound generated in-engine)"
+}
