@@ -101,11 +101,46 @@
     $('#tTitle').textContent = t.title; $('#tSub').textContent = t.subtitle; $('#tNote').textContent = t.pcNote;
     $('#btnNew').textContent = t.newGame; $('#btnCont').textContent = t.cont; $('#langs').innerHTML = window.LANGS.map(([code, name]) => `<button class="lang${code === prefs.lang ? ' on' : ''}" data-lang="${code}" lang="${code === 'zh' ? 'zh-Hans' : code}" aria-pressed="${code === prefs.lang}">${name}</button>`).join('');
     $('#btnCont').hidden = !validSave(store.get(SAVE_KEY));
-    $('#titleArt').innerHTML = `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">${ART.study({}).replace(/ class="hs" data-hs="[^"]*"/g, '').replace(/id="(wp|lamp)"/g, 'id="$1T"').replace(/url\(#(wp|lamp)\)/g, 'url(#$1T)')}${ART.cat(640, 640, 1.5)}</svg>`;
+    $('#titleArt').innerHTML = backdrop('T', ART.cat(640, 640, 1.5));
     document.documentElement.lang = prefs.lang === 'zh' ? 'zh-Hans' : prefs.lang;
     document.title = t.title;
-    stopAmbience();
+    stopAmbience(); stopTune();
     show('title');
+  }
+
+  // A non-interactive copy of the study, used behind the title and intro screens.
+  function backdrop(suffix, extra) {
+    const art = ART.study({}).replace(/ class="hs" data-hs="[^"]*"/g, '').replace(/id="(wp|lamp)"/g, `id="$1${suffix}"`).replace(/url\(#(wp|lamp)\)/g, `url(#$1${suffix})`);
+    return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">${art}${extra || ''}</svg>`;
+  }
+
+  /* Short music-box tune for the intro (original melody, generated with Web Audio). */
+  const TUNE = [[659, 1], [784, 1], [1047, 1], [988, 2], [784, 1], [880, 1], [1175, 1], [1047, 2], [880, 1], [784, 1], [1047, 1], [1319, 1], [1175, 1], [1047, 1], [988, 1], [784, 1], [880, 1], [1047, 3]];
+  let tuneTimer = null, tuneGain = null;
+  function playTune() {
+    stopTune();
+    if (!prefs.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      tuneGain = ac.createGain(); tuneGain.gain.value = 0.5; tuneGain.connect(ac.destination);
+      const beat = 0.34; let t = ac.currentTime + 0.15;
+      TUNE.forEach(([f, d]) => {
+        [[f, 0.09], [f * 2, 0.025]].forEach(([fr, v]) => {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'sine'; o.frequency.value = fr;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+          o.connect(g).connect(tuneGain); o.start(t); o.stop(t + 1.5);
+        });
+        t += d * beat;
+      });
+      const len = TUNE.reduce((a, [, d]) => a + d, 0) * beat;
+      tuneTimer = setTimeout(() => { if ($('#intro').classList.contains('on')) playTune(); }, (len + 1.2) * 1000);
+    } catch (e) { /* audio unavailable */ }
+  }
+  function stopTune() {
+    clearTimeout(tuneTimer); tuneTimer = null;
+    if (tuneGain) { try { tuneGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.15); } catch (e) { /* ignore */ } const g = tuneGain; tuneGain = null; setTimeout(() => { try { g.disconnect(); } catch (e) { /* ignore */ } }, 800); }
   }
 
   function startNew() {
@@ -113,10 +148,13 @@
     const t = T();
     $('#introText').innerHTML = t.intro.map(p => `<p>${esc(p)}</p>`).join('');
     $('#btnStart').textContent = t.start;
+    $('#introArt').innerHTML = backdrop('I', ART.cat(1000, 640, 1.1));
     show('intro');
-    setTimeout(sfx.lock, 700);
+    playTune();
+    setTimeout(sfx.lock, 1800);
   }
   function beginPlay() {
+    stopTune();
     sessionStart = Date.now(); show('game'); renderGame(); save();
     if (!S.tip) { S.tip = 1; say(m('howto')); save(); }
   }
@@ -349,7 +387,7 @@
 
   function dialHTML() {
     const t = T();
-    return `<div class="symlock dial-lock">${S.dial.map((v, i) => `<button class="symslot dial" data-d="${i}" style="background:${DIAL_COLORS[i]}" aria-label="${i + 1}">${v}</button>`).join('')}</div>
+    return `<div class="symlock dial-lock">${S.dial.map((v, i) => `<button class="symslot dial dial-${i}" data-d="${i}" style="background-color:${DIAL_COLORS[i]}" aria-label="${i + 1}">${v}</button>`).join('')}</div>
       <button class="key ok sym-ok" id="dialOk">${esc(t.ok)}</button>`;
   }
   function bindDials() {

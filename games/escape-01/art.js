@@ -179,10 +179,10 @@
     <g class="hs" data-hs="keypad"><rect x="800" y="290" width="70" height="100" rx="8" fill="#2f3b52"/><rect x="810" y="300" width="50" height="16" rx="3" fill="${f.codeOk ? '#3f8a5a' : '#9ad1b8'}"/>
       ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${812 + c * 16}" y="${324 + r * 20}" width="12" height="14" rx="2" fill="#c8d0dc"/>`).join('')).join('')}</g>
     <g class="hs" data-hs="photo"><rect x="930" y="150" width="160" height="120" rx="4" fill="#c9a96e"/><rect x="942" y="162" width="136" height="96" fill="#e9dfc9"/>
-      <circle cx="975" cy="205" r="16" fill="#d9b48f"/><rect x="958" y="222" width="34" height="36" rx="8" fill="#5b6b7b"/><rect x="996" y="238" width="32" height="18" rx="3" fill="#f2c4cf"/><rect x="1004" y="230" width="2" height="8" fill="#3d6fb6"/><rect x="1012" y="230" width="2" height="8" fill="#c0473c"/><rect x="1020" y="230" width="2" height="8" fill="#e0b33c"/>${cat(1056, 258, 0.38)}</g>
+      <circle cx="975" cy="205" r="16" fill="#d9b48f"/><rect x="958" y="222" width="34" height="36" rx="8" fill="#5b6b7b"/><rect x="994" y="238" width="38" height="18" rx="3" fill="#f2c4cf"/>${['#3d6fb6', '#c0473c', '#3d6fb6', '#e0b33c', '#3d6fb6', '#c0473c', '#3d6fb6', '#3d6fb6'].map((c, i) => `<rect x="${996 + i * 4.4}" y="231" width="2.2" height="7" fill="${c}"/>`).join('')}${cat(1056, 258, 0.38)}</g>
     <g class="hs" data-hs="shoes">${f.shoesOpen
       ? '<rect x="920" y="420" width="260" height="116" rx="6" fill="#2a1a10"/><path d="M920 420 L890 432 L890 548 L920 536Z M1180 420 L1210 432 L1210 548 L1180 536Z" fill="#8f5d35"/><rect x="960" y="500" width="50" height="28" rx="6" fill="#4a3a2e"/><rect x="1080" y="500" width="54" height="28" rx="6" fill="#6b2f2f"/>'
-      : '<rect x="920" y="420" width="260" height="116" rx="6" fill="#8f5d35"/><line x1="1050" y1="424" x2="1050" y2="532" stroke="#6e4426" stroke-width="3"/><rect x="1010" y="448" width="80" height="30" rx="6" fill="#4b2e1a"/><circle cx="1026" cy="463" r="9" fill="#c0473c"/><circle cx="1050" cy="463" r="9" fill="#3d6fb6"/><circle cx="1074" cy="463" r="9" fill="#e0b33c"/>'}
+      : '<rect x="920" y="420" width="260" height="116" rx="6" fill="#8f5d35"/><line x1="1050" y1="424" x2="1050" y2="532" stroke="#6e4426" stroke-width="3"/><rect x="1010" y="448" width="80" height="30" rx="6" fill="#4b2e1a"/><circle cx="1026" cy="463" r="9" fill="#c0473c"/><path d="M1018 460 h16 M1018 466 h16" stroke="#f4ecd8" stroke-width="2"/><circle cx="1050" cy="463" r="9" fill="#3d6fb6"/><circle cx="1074" cy="463" r="9" fill="#e0b33c"/><circle cx="1070" cy="460" r="1.6" fill="#6b4a10"/><circle cx="1078" cy="460" r="1.6" fill="#6b4a10"/><circle cx="1070" cy="467" r="1.6" fill="#6b4a10"/><circle cx="1078" cy="467" r="1.6" fill="#6b4a10"/>'}
       <rect x="960" y="380" width="50" height="40" rx="6" fill="#6d7f67"/><path d="M985 380 q-20 -40 0 -60 q20 20 0 60" fill="#5c8a5c"/></g>`;
   }
 
@@ -227,14 +227,18 @@
   }
 
   function photoView(caption) {
-    const candles = ['#3d6fb6', '#c0473c', '#3d6fb6', '#e0b33c', '#3d6fb6', '#c0473c', '#3d6fb6', '#3d6fb6'];
-    const cs = candles.map((c, i) => `<rect x="${336 + i * 17}" y="236" width="9" height="34" rx="3" fill="${c}"/><path d="M${340 + i * 17} 222 q-6 8 0 13 q6 -5 0 -13z" fill="#ffcc4d"/>`).join('');
+    // Candles: red = horizontal stripes, blue = plain, yellow = dots (readable without color).
+    const candles = ['b', 'r', 'b', 'y', 'b', 'r', 'b', 'b'];
+    const fillOf = { r: 'url(#cR)', b: '#3d6fb6', y: 'url(#cY)' };
+    const cs = candles.map((c, i) => { const x = 315 + i * 22; return `<rect x="${x}" y="230" width="12" height="40" rx="3" fill="${fillOf[c]}" stroke="#3b2f2f" stroke-width="1"/><path d="M${x + 6} 214 q-7 9 0 15 q7 -6 0 -15z" fill="#ffcc4d"/>`; }).join('');
     return `<svg viewBox="0 0 800 460"><rect width="800" height="460" fill="#7a6a58"/><rect x="180" y="40" width="440" height="340" fill="#c9a96e"/>
       <rect x="205" y="65" width="390" height="290" fill="#e9dfc9"/><path d="M215 75 h60 v40 h-60z M525 80 l10 18 l10 -18z" fill="#e3c9a0"/>
       <g transform="translate(-40 0)"><circle cx="290" cy="150" r="40" fill="#d9b48f"/><path d="M250 146 q40 -50 80 0 q-40 -22 -80 0z" fill="#8a8a8a"/><circle cx="277" cy="150" r="4" fill="#2b2222"/><circle cx="303" cy="150" r="4" fill="#2b2222"/>
         <path d="M276 168 q14 10 28 0" stroke="#2b2222" stroke-width="3.5" fill="none"/><rect x="242" y="194" width="96" height="140" rx="24" fill="#5b6b7b"/></g>
       <rect x="215" y="318" width="370" height="37" fill="#a8743f"/>
-      <rect x="320" y="270" width="160" height="52" rx="8" fill="#f2c4cf"/><rect x="320" y="270" width="160" height="14" rx="7" fill="#fff"/>${cs}
+      <defs><pattern id="cR" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#c0473c"/><rect y="5" width="12" height="3" fill="#f4ecd8"/></pattern>
+        <pattern id="cY" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e0b33c"/><circle cx="4" cy="4" r="1.8" fill="#6b4a10"/></pattern></defs>
+      <rect x="300" y="270" width="200" height="52" rx="8" fill="#f2c4cf"/><rect x="300" y="270" width="200" height="14" rx="7" fill="#fff"/>${cs}
       ${cat(540, 318, 0.95, 'happy')}
       <text x="400" y="420" text-anchor="middle" font-size="26" fill="#f4ecd8">${caption}</text></svg>`;
   }
