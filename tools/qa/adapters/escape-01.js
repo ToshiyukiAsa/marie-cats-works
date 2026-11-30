@@ -6,7 +6,7 @@
   const overlayOpen = () => !!document.querySelector('.overlay.on');
   const st = () => (window.__escape01 && window.__escape01.state()) || null;
   // 正解手順(設計書の「進行」と同じ順)
-  const hs = (id) => `[data-hs="${id}"]`, it = (id) => `[data-item="${id}"]`, key = (k) => `.key[data-key="${k}"]`, sym = (i) => `.symslot[data-i="${i}"]`;
+  const hs = (id) => `[data-hs="${id}"]`, it = (id) => `[data-item="${id}"]`, key = (k) => `.key[data-key="${k}"]`, sym = (i) => `.symslot[data-i="${i}"]`, dial = (i) => `.dial[data-d="${i}"]`;
   const ROUTE = [
     '#btnNew', '#btnStart',
     hs('drawer'), key('3'), key('8'), key('1'), key('6'), key('OK'), hs('drawer'),
@@ -15,8 +15,8 @@
     it('kitchenKey'), hs('doorK'), hs('doorK'),
     hs('marie'), it('toy'), hs('marie'),
     hs('cupboard'), sym(0), sym(1), sym(1), sym(3), sym(3), sym(3), '#symOk', hs('cupboard'),
-    it('screwdriver'), hs('vent'), '#viewClose',
-    hs('magnet'), it('magnet'), it('toy'), '#navR', hs('umbrella'),
+    '#navR', hs('shoes'), dial(0), dial(0), dial(1), dial(1), dial(1), dial(1), dial(1), dial(2), '#dialOk', '#viewClose',
+    it('magnet'), it('toy'), hs('umbrella'),
     hs('keypad'), key('1'), key('0'), key('2'), key('5'), key('OK'),
     it('hallKey'), hs('door'),
   ];
@@ -34,7 +34,7 @@
       if (sc === 'intro') return ['#btnStart'];
       if (sc !== 'game') return [];
       const pick = (sel) => [...document.querySelectorAll(sel)].filter(vis).map((e) => {
-        for (const a of ['data-hs', 'data-item', 'data-key', 'data-i']) if (e.hasAttribute(a)) return `${e.tagName.toLowerCase()}[${a}="${e.getAttribute(a)}"]`.replace(/^\w+/, e.classList.contains('key') ? '.key' : e.classList.contains('symslot') ? '.symslot' : '');
+        for (const a of ['data-hs', 'data-item', 'data-key', 'data-i', 'data-d']) if (e.hasAttribute(a)) return `${e.tagName.toLowerCase()}[${a}="${e.getAttribute(a)}"]`.replace(/^\w+/, e.classList.contains('key') ? '.key' : e.classList.contains('dial') ? '.dial' : e.classList.contains('symslot') ? '.symslot' : '');
         return '#' + e.id;
       });
       if (overlayOpen()) return pick('.overlay.on button');
