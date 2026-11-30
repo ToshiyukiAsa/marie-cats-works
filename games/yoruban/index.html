@@ -139,6 +139,7 @@ input[type=range]{accent-color:var(--acc)}
     <h2 data-t="options"></h2>
     <label class="opt"><span data-t="volume"></span><input type="range" id="vol" min="0" max="100"></label>
     <label class="opt"><span data-t="scare"></span><input type="checkbox" id="scare"></label>
+    <label class="opt"><span data-t="difficulty"></span><select id="diff" class="btn"><option value="0.6" data-t="dEasy"></option><option value="0.7" data-t="dNormal"></option><option value="1" data-t="dHard"></option></select></label>
     <label class="opt"><span>Language / 言語</span><select id="lang" class="btn"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select></label>
     <button class="btn big" data-back data-t="back"></button>
   </div>
@@ -172,6 +173,8 @@ input[type=range]{accent-color:var(--acc)}
   <div class="scr" id="sOver">
     <h2 data-t="overTitle" style="color:var(--acc)"></h2>
     <p data-t="overText"></p>
+    <div class="stats" id="overStats"></div>
+    <div class="mech" id="lowerBox" style="display:none"><div><span data-t="lowerAsk"></span></div><button class="btn" id="lowerBtn" data-t="lowerYes"></button></div>
     <div class="row"><button class="btn big" id="retryBtn" data-t="retry"></button><button class="btn big" data-stages data-t="stageSel"></button></div>
   </div>
 
@@ -187,7 +190,7 @@ input[type=range]{accent-color:var(--acc)}
 "use strict";
 /* ================= text (ja / en / zh / ko) ================= */
 const TXT={
-ja:{subtitle:"灰野ビル 夜間警備記録",new:"はじめから",cont:"ステージ選択",how:"遊び方",options:"設定",back:"もどる",headphones:"ヘッドホン推奨 ／ 約30分",
+ja:{difficulty:"難易度",dEasy:"やさしい",dNormal:"ふつう",dHard:"本来",lowerAsk:"同じ夜で2回続けて連れていかれました。難易度を1段階下げますか？",lowerYes:"下げる",lowerDone:"難易度を下げた",overLeft:"未報告の異変",subtitle:"灰野ビル 夜間警備記録",new:"はじめから",cont:"ステージ選択",how:"遊び方",options:"設定",back:"もどる",headphones:"ヘッドホン推奨 ／ 約30分",
 hPatrolT:"見回る",hPatrol:"夜ごとに別のフロアを担当。下のタブか ← → で部屋を移動します。",
 hPhotoT:"見比べる",hPhoto:"「記録写真」ボタンか Space 長押しで、その部屋の正常な姿が見られます。",
 hReportT:"報告する",hReport:"違う所をクリックし、異変の種類（出現・消失・変色・変形・移動）を選びます。消えた物は、元の場所をクリック。",
@@ -218,7 +221,7 @@ memos:["前任者のメモ：\n\nようこそ灰野ビルへ。仕事は簡単�
 endGoodT:"夜明け",endGood:"6:00。最後の異変が消えた。\n\n受付の記録写真に、見覚えのない人影が写っていた。\nけれど今は、その人影が小さく手を振って、\n朝の光の中に薄れていくのが見えた。\n\n「ありがとう。やっと帰れる。」\n\n— 灰野ビル 夜間警備記録 了 —",
 endNormT:"引き継ぎ",endNorm:"6:00。どうにか朝を迎えた。\n\n帰り際、受付の記録写真を見た。\n警備室の椅子に、誰かが座っている。\n\nよく見ると、それは自分だった。\n\n— 灰野ビル 夜間警備記録 了 —",
 endHint:"別の結末まで：各夜の最高記録で、誤報と見逃しの合計をあと{n}減らす（夜を選んで再挑戦できます）"},
-en:{subtitle:"Haino Building Night Watch Log",new:"New Game",cont:"Select Night",how:"How to Play",options:"Options",back:"Back",headphones:"Headphones recommended / about 30 min",
+en:{difficulty:"Difficulty",dEasy:"Easy",dNormal:"Normal",dHard:"Original",lowerAsk:"You were taken twice in a row on this night. Lower the difficulty one step?",lowerYes:"Lower it",lowerDone:"Difficulty lowered",overLeft:"Unreported anomalies",subtitle:"Haino Building Night Watch Log",new:"New Game",cont:"Select Night",how:"How to Play",options:"Options",back:"Back",headphones:"Headphones recommended / about 30 min",
 hPatrolT:"Patrol",hPatrol:"Each night covers a different floor. Use the room tabs or ← → to move.",
 hPhotoT:"Compare",hPhoto:"Hold the Record Photo button or Space to see how the room should look.",
 hReportT:"Report",hReport:"Click what's different and choose the kind: Appeared, Missing, Color, or Shape / Moved. For missing things, click where they used to be.",
@@ -249,7 +252,7 @@ memos:["Note from your predecessor:\n\nWelcome to the Haino Building. The job is
 endGoodT:"Daybreak",endGood:"6:00. The last anomaly faded.\n\nIn the lobby's record photo stood a figure you didn't recognize.\nNow it waved, small, and faded into the morning light.\n\n\"Thank you. I can finally go home.\"\n\n— Haino Building Night Watch Log: End —",
 endNormT:"Handover",endNorm:"6:00. You made it to morning, somehow.\n\nOn your way out you checked the lobby's record photo.\nSomeone sits in the guard's chair.\n\nLook closer. It's you.\n\n— Haino Building Night Watch Log: End —",
 endHint:"Another ending: cut your best-run false reports and misses by {n} more in total (replay any night from Select Night)"},
-zh:{subtitle:"灰野大楼 夜间警卫记录",new:"新游戏",cont:"选择夜晚",how:"玩法说明",options:"设置",back:"返回",headphones:"建议佩戴耳机 ／ 约30分钟",
+zh:{difficulty:"难度",dEasy:"简单",dNormal:"普通",dHard:"原版",lowerAsk:"你在同一夜连续两次被带走了。要把难度降低一级吗？",lowerYes:"降低",lowerDone:"已降低难度",overLeft:"未报告的异常",subtitle:"灰野大楼 夜间警卫记录",new:"新游戏",cont:"选择夜晚",how:"玩法说明",options:"设置",back:"返回",headphones:"建议佩戴耳机 ／ 约30分钟",
 hPatrolT:"巡视",hPatrol:"每晚负责不同的楼层。用下方的房间标签或 ← → 移动。",
 hPhotoT:"对比",hPhoto:"长按「记录照片」按钮或 Space，可以看到房间正常的样子。",
 hReportT:"报告",hReport:"点击不同之处，并选择异常种类（出现・消失・变色・变形・移动）。消失的东西请点击它原来的位置。",
@@ -280,7 +283,7 @@ memos:["前任的留言：\n\n欢迎来到灰野大楼。工作很简单。\n巡
 endGoodT:"黎明",endGood:"6:00。最后的异常消失了。\n\n前台的记录照片里，有一个陌生的人影。\n但现在，那个人影轻轻挥了挥手，\n在晨光中渐渐消散。\n\n「谢谢你。我终于可以回家了。」\n\n— 灰野大楼 夜间警卫记录 完 —",
 endNormT:"交接",endNorm:"6:00。总算迎来了早晨。\n\n离开时，你看了一眼前台的记录照片。\n警卫室的椅子上坐着一个人。\n\n仔细一看，那是你自己。\n\n— 灰野大楼 夜间警卫记录 完 —",
 endHint:"另一个结局：按各夜最佳记录，误报与漏报合计再减少{n}个（可在选择夜晚中重玩）"},
-ko:{subtitle:"하이노 빌딩 야간 경비 기록",new:"새 게임",cont:"밤 선택",how:"플레이 방법",options:"설정",back:"돌아가기",headphones:"헤드폰 권장 ／ 약 30분",
+ko:{difficulty:"난이도",dEasy:"쉬움",dNormal:"보통",dHard:"원래",lowerAsk:"같은 밤에 두 번 연속 끌려갔습니다. 난이도를 한 단계 낮출까요?",lowerYes:"낮추기",lowerDone:"난이도를 낮췄다",overLeft:"보고하지 않은 이상 현상",subtitle:"하이노 빌딩 야간 경비 기록",new:"새 게임",cont:"밤 선택",how:"플레이 방법",options:"설정",back:"돌아가기",headphones:"헤드폰 권장 ／ 약 30분",
 hPatrolT:"순찰",hPatrol:"밤마다 다른 층을 맡습니다. 아래 방 탭이나 ← →로 이동합니다.",
 hPhotoT:"비교",hPhoto:"「기록 사진」 버튼이나 Space를 길게 누르면 방의 정상적인 모습을 볼 수 있습니다.",
 hReportT:"보고",hReport:"다른 곳을 클릭하고 이상 현상의 종류(출현・소실・변색・변형・이동)를 고릅니다. 사라진 물건은 원래 있던 자리를 클릭.",
@@ -314,7 +317,7 @@ endHint:"다른 결말까지: 각 밤의 최고 기록에서 오보와 놓친 �
 };
 /* ================= storage ================= */
 const store={get(k,d){try{const v=localStorage.getItem("yoruban."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("yoruban."+k,JSON.stringify(v))}catch(e){}}};
-const cfg={vol:store.get("vol",70),scare:store.get("scare",true),lang:store.get("lang",(()=>{const l=(navigator.language||"ja").toLowerCase();return l.startsWith("ja")?"ja":l.startsWith("zh")?"zh":l.startsWith("ko")?"ko":"en"})())};
+const cfg={diff:store.get("diff",.7),vol:store.get("vol",70),scare:store.get("scare",true),lang:store.get("lang",(()=>{const l=(navigator.language||"ja").toLowerCase();return l.startsWith("ja")?"ja":l.startsWith("zh")?"zh":l.startsWith("ko")?"ko":"en"})())};
 if(!TXT[cfg.lang])cfg.lang="en";
 let progress=store.get("progress2",null);
 if(!progress){const old=store.get("progress",null);progress={unlocked:Math.min(5,(old&&old.night)||1),best:{},errs:{},tut:false}}
@@ -513,7 +516,7 @@ const STAGES=[null,
  {rooms:[{id:"office"},{id:"meeting"},{id:"kitchen"}],interval:25,first:10,rate:.32,types:"amcv",mech:["phone"],icon:"phone"},
  {rooms:[{id:"archive"},{id:"server"},{id:"storage"}],interval:22,first:10,rate:.32,types:"amcvf",mech:["dark"],icon:"flash"},
  {rooms:[{id:"infirmary"},{id:"locker"},{id:"stair"}],interval:19,first:9,rate:.34,types:"amcvf",mech:["blackout"],icon:"bolt",dbl:.25},
- {rooms:[{id:"rooftop"},{id:"guard"},{id:"lobby",tint:"rgba(150,20,30,.16)"},{id:"office",tint:"rgba(150,20,30,.16)"}],interval:16,first:8,rate:.36,types:"amcvfg",mech:["phone","blackout"],icon:"eye",dbl:.4}];
+ {rooms:[{id:"rooftop"},{id:"guard"},{id:"lobby",tint:"rgba(150,20,30,.16)"},{id:"office",tint:"rgba(150,20,30,.16)"}],interval:16,first:8,rate:.36,types:"amcvfg",mech:["phone","blackout"],icon:"eye",dbl:.25}];
 const HOUR=40,CATOF={a:"a",m:"m",c:"c",v:"s",f:"s",g:"s"},ACTMECH={phone:"phone",charger:"dark",breaker:"blackout"};
 /* ================= state ================= */
 let ST=null,S=null,stageObjs=[];
@@ -523,7 +526,7 @@ function newState(n,tut){
  ST=STAGES[n];anom.clear();stageObjs=[];
  ST.rooms.forEach((r,i)=>RD[r.id].objs.forEach(o=>{o.ri=i;stageObjs.push(o)}));
  return{n,time:0,room:0,next:ST.first,found:0,wrong:0,pres:0,peak:0,score:0,photo:false,photoT:0,cool:0,burst:0,shake:0,fade:0,flick:0,over:false,hb:0,
-  ring:0,ringNext:20+Math.random()*10,ringSnd:0,bat:100,batWarn:false,blackout:false,boNext:30+Math.random()*12,mx:W/2,my:H/2,pop:null,tut:tut?0:-1,paused:false,scareAt:n>=2?HOUR*6*(.25+Math.random()*.5):1e9,ghost:0,ghostX:0}
+  ring:0,ringNext:20+Math.random()*10,ringSnd:0,bat:100,batWarn:false,blackout:false,boNext:30+Math.random()*12,mx:W/2,my:H/2,pop:null,tut:tut?0:-1,paused:false,scareAt:n===1?HOUR*6*(.46+Math.random()*.08):HOUR*6*(.25+Math.random()*.5),ghost:0,ghostX:0}
 }
 /* ================= audio ================= */
 let AC=null,master=null,drone=null,noiseBuf=null;
@@ -613,7 +616,9 @@ function render(){
 function titleScene(){
  const tt=NOW();const save=ST;ST=STAGES[1];RD.hall.bg();RD.hall.objs.filter(o=>o.t!=="a").forEach(o=>o.draw(o,null));ST=save;
  ctx.fillStyle="rgba(0,0,0,.6)";ctx.fillRect(0,0,W,H);ctx.globalAlpha=.08;ctx.drawImage(noise[(tt*16|0)%3],0,0);ctx.globalAlpha=1;ctx.drawImage(vig,0,0);
- if(Math.sin(tt*.7)>.96){ctx.fillStyle="rgba(0,0,0,.6)";ctx.fillRect(0,0,W,H)}
+ const sv=Math.sin(tt*.7);
+ if(sv>.96){ctx.fillStyle="rgba(0,0,0,.6)";ctx.fillRect(0,0,W,H)}
+ else if(sv>.93&&Math.cos(tt*.7)<0){R(176,84,8,46,"#000");C(182,90,6,"#000");R(182,88,2,2,"#e9e3d6")}
 }
 function overScene(){
  const k=S.overT;R(0,0,W,H,"#000");
@@ -687,17 +692,26 @@ function step(dt){
  if(S.time>=S.scareAt&&!S.photo&&!S.pop){S.scareAt=1e9;S.ghost=.7;S.ghostX=60+Math.random()*200;S.shake=cfg.scare?1:.4;S.burst=.9;cfg.scare?SFX.jolt():SFX.stat()}
  S.ghost=Math.max(0,S.ghost-dt);
  if(S.next<=0){spawn();if(ST.dbl&&Math.random()<ST.dbl)spawn();S.next=ST.interval*(.8+Math.random()*.4)}
- if(anom.size)S.pres+=anom.size*ST.rate*(S.blackout?1.5:1)*dt;else S.pres=Math.max(0,S.pres-.3*dt);
+ if(anom.size)S.pres+=anom.size*ST.rate*(S.blackout?1.5:1)*cfg.diff*dt;else S.pres=Math.max(0,S.pres-.3*dt);
  S.peak=Math.max(S.peak,S.pres);
  if(S.pres>65){S.hb-=dt;if(S.hb<=0){SFX.heart();S.hb=S.pres>85?.7:1}}
- if(S.pres>=100){S.pres=100;S.over=true;S.overT=0;closePop();stopDrone();hud(false);if(cfg.scare)SFX.scare();else SFX.bad();return}
+ if(S.pres>=100){S.pres=100;S.over=true;S.overT=0;closePop();stopDrone();hud(false);overInfo();if(cfg.scare)SFX.scare();else SFX.bad();return}
  if(S.time>=HOUR*6){clearNight();return}
  updHud();
 }
+let lossStreak={n:0,c:0};
+function overInfo(){
+ lossStreak=lossStreak.n===S.n?{n:S.n,c:lossStreak.c+1}:{n:S.n,c:1};
+ const per={};for(const [o] of anom){const nm=t("rooms")[ST.rooms[o.ri].id];per[nm]=(per[nm]||0)+1}
+ const list=Object.entries(per).map(([k,v])=>`${k} ${v}`).join("・")||"0";
+ $("overStats").innerHTML=`<span>${t("overLeft")}</span><b>${anom.size}${cfg.lang==="en"?" ("+list.replace(/・/g,", ")+")":"（"+list+"）"}</b><span>${t("wrong")}</span><b>${S.wrong}</b>`;
+ $("lowerBox").style.display=lossStreak.c>=2&&cfg.diff>.6?"flex":"none";
+}
+function lowerDiff(){cfg.diff=cfg.diff>.7?.7:.6;store.set("diff",cfg.diff);$("diff").value=String(cfg.diff);$("lowerBox").style.display="none";lossStreak.c=0;toast(t("lowerDone"),"good")}
 function rankOf(w,l,peak){return w===0&&l===0&&peak<60?"S":w+l<=2&&peak<85?"A":w+l<=5?"B":"C"}
 const RV={S:4,A:3,B:2,C:1};
 function clearNight(){
- const left=anom.size,n=S.n;S.paused=true;closePop();stopDrone();hud(false);
+ const left=anom.size,n=S.n;lossStreak={n:0,c:0};S.paused=true;closePop();stopDrone();hud(false);
  S.score+=300-left*80;const rank=rankOf(S.wrong,left,S.peak);
  progress.errs[n]=Math.min(progress.errs[n]??99,S.wrong+left);if(!progress.best[n]||RV[rank]>RV[progress.best[n]])progress.best[n]=rank;
  if(n<5)progress.unlocked=Math.max(progress.unlocked,n+1);saveP();
@@ -772,7 +786,7 @@ function brief(n){
  $("briefTitle").textContent=t("night",n)+" — "+t("stages")[n-1];$("briefText").textContent=t("memos")[n-1];
  $("briefMechIcon").src=iconURL(STAGES[n].icon);$("briefMechText").textContent=t("mechOf")[n-1];
  $("tutOpt").style.display=n===1?"":"none";$("tutChk").checked=!progress.tut;
- show("sBrief");$("goBtn").onclick=()=>startNight(n,n===1&&$("tutChk").checked);
+ show("sBrief");$("goBtn").onclick=()=>{const tu=n===1&&$("tutChk").checked;if(n===1&&!tu){progress.tut=true;saveP()}startNight(n,tu)};
 }
 function startNight(n,tut){audioInit();clearTimeout(toastT);$("toast").className="";if(AC&&AC.state==="suspended")AC.resume();S=newState(n,tut);buildTabs();show("");hud(true);startDrone();updHud();tutShow()}
 $("newBtn").onclick=()=>{audioInit();brief(1)};
@@ -812,6 +826,7 @@ addEventListener("keydown",e=>{
 addEventListener("keyup",e=>{if(e.code==="Space")photoOn(false)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S&&!S.over&&!S.paused)pause(true)});
 $("vol").value=cfg.vol;$("vol").oninput=e=>{cfg.vol=+e.target.value;store.set("vol",cfg.vol);if(master)master.gain.value=cfg.vol/100};
+$("diff").value=String(cfg.diff);$("diff").onchange=e=>{cfg.diff=+e.target.value;store.set("diff",cfg.diff)};$("lowerBtn").onclick=lowerDiff;
 $("scare").checked=cfg.scare;$("scare").onchange=e=>{cfg.scare=e.target.checked;store.set("scare",cfg.scare)};
 $("lang").value=cfg.lang;$("lang").onchange=e=>{cfg.lang=e.target.value;store.set("lang",cfg.lang);applyLang()};
 applyLang();
