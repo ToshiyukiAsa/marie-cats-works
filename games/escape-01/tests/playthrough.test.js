@@ -63,6 +63,7 @@ async function run(lang) {
   await hs('drawer'); await pad('1234'); assert.ok(!(await st()).f.drawerOpen, 'wrong code must not open'); await close();
 
   // 1. drawer code
+  await hs('clock'); assert.ok((await msg()).length > 0, 'clock message'); await close();
   await hs('note'); await shot('04-note'); await close();
   await hs('shelf'); await shot('05-books'); await close();
   await hs('drawer'); await pad('3816');
@@ -93,6 +94,7 @@ async function run(lang) {
   await hs('marie'); await use('toy', 'marie');
   s = await st(); assert.ok(s.f.marieDown && s.inv.includes('medal'));
   await item('medal'); await shot('08-medal'); await close(); await item('medal');
+  await hs('fridge'); await shot('08b-fridge'); await close();
   // 7. symbol lock: wrong then right (moon, fish, paw, star from all paw)
   await hs('cupboard'); await page.click('#symOk'); assert.ok(!(await st()).f.cupboardOpen);
   const clicks = [1, 2, 0, 3];
@@ -111,7 +113,7 @@ async function run(lang) {
   await hs('umbrella'); // magnetStick still selected
   assert.ok((await st()).inv.includes('hallKey'));
   // 11 before 10: right code without key must not finish
-  await hs('keypad'); await pad('0000'); await pad(''); await pad('1025');
+  await hs('keypad'); await pad('0000'); await pad(''); await pad(lang === 'zh' || lang === 'ko' ? '2225' : '1025');
   s = await st(); assert.ok(s.f.codeOk && !s.f.done);
   // 10. key -> ending
   await use('hallKey', 'door');

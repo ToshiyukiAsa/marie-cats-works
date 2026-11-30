@@ -46,8 +46,41 @@
     get: () => tone([660, 880, 1175], 0.08, 'triangle', 0.1),
     ok: () => tone([523, 659, 784, 1046], 0.09, 'sine', 0.12),
     ng: () => tone([180, 140], 0.12, 'square', 0.05),
-    meow: () => tone([740, 880, 620], 0.1, 'sine', 0.08)
+    meow: () => tone([740, 880, 620], 0.1, 'sine', 0.08),
+    lock: () => tone([320, 180], 0.06, 'square', 0.05)
   };
+
+  /* Room ambience: a quiet pad per room, plus ticking clocks in the kitchen and hall.
+     The study stays without ticking because its clock has stopped (part of the last puzzle). */
+  let amb = null;
+  function stopAmbience() {
+    if (!amb) return;
+    clearInterval(amb.timer);
+    try { amb.gain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.2); } catch (e) { /* ignore */ }
+    const old = amb; amb = null;
+    setTimeout(() => { old.nodes.forEach(n => { try { n.stop(); } catch (e) { /* ignore */ } }); try { old.gain.disconnect(); } catch (e) { /* ignore */ } }, 600);
+  }
+  function startAmbience(room) {
+    if (!prefs.sound || document.hidden) { stopAmbience(); return; }
+    if (amb && amb.room === room) return;
+    stopAmbience();
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const gain = ac.createGain(); gain.gain.value = 0.0001; gain.connect(ac.destination);
+      gain.gain.setTargetAtTime(1, ac.currentTime, 0.6);
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.connect(gain);
+      const pad = { study: [110, 164.8], kitchen: [98, 146.8], hall: [82.4, 123.5] }[room];
+      const nodes = pad.map(f => { const o = ac.createOscillator(), og = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; og.gain.value = 0.016; o.connect(og).connect(lp); o.start(); return o; });
+      const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.07; lg.gain.value = 180; lfo.connect(lg).connect(lp.frequency); lfo.start(); nodes.push(lfo);
+      let n = 0;
+      const timer = room === 'study' ? 0 : setInterval(() => {
+        if (room === 'kitchen') tone([n++ % 2 ? 1900 : 2300], 0.022, 'square', 0.012);
+        else tone([n++ % 2 ? 900 : 1100], 0.04, 'triangle', 0.03);
+      }, 1000);
+      amb = { room, gain, nodes, timer };
+    } catch (e) { amb = null; }
+  }
 
   /* ---------- State ---------- */
   function fresh() { return { v: 1, room: 'study', inv: [], f: {}, sel: null, hints: 0, hintSeen: {}, elapsed: 0, sym: [0, 0, 0, 0] }; }
@@ -69,6 +102,7 @@
     $('#titleArt').innerHTML = `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">${ART.study({}).replace(/ class="hs" data-hs="[^"]*"/g, '').replace(/id="(wp|lamp)"/g, 'id="$1T"').replace(/url\(#(wp|lamp)\)/g, 'url(#$1T)')}${ART.cat(640, 640, 1.5)}</svg>`;
     document.documentElement.lang = prefs.lang === 'zh' ? 'zh-Hans' : prefs.lang;
     document.title = t.title;
+    stopAmbience();
     show('title');
   }
 
@@ -78,8 +112,12 @@
     $('#introText').innerHTML = t.intro.map(p => `<p>${esc(p)}</p>`).join('');
     $('#btnStart').textContent = t.start;
     show('intro');
+    setTimeout(sfx.lock, 700);
   }
-  function beginPlay() { sessionStart = Date.now(); show('game'); renderGame(); save(); }
+  function beginPlay() {
+    sessionStart = Date.now(); show('game'); renderGame(); save();
+    if (!S.tip) { S.tip = 1; say(m('howto')); save(); }
+  }
   function continueGame() {
     const d = store.get(SAVE_KEY);
     if (!validSave(d)) { startNew(); return; }
@@ -94,6 +132,7 @@
     let svg = ART[S.room](S.f);
     if (S.f.marieDown) { const [x, y] = FOLLOW_POS[S.room]; svg += `<g class="hs" data-hs="marieF">${ART.cat(x, y, 0.8)}</g>`; }
     $('#scene').innerHTML = `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">${svg}</svg>`;
+    startAmbience(S.room);
     $('#scene').querySelectorAll('.hs').forEach(el => { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); });
     $('#roomName').textContent = t.rooms[S.room];
     $('#navL').hidden = S.room === 'study';
@@ -139,7 +178,9 @@
       case 'shelf': openView('books'); break;
       case 'desk': say(m('desk')); break;
       case 'note': openView('note'); break;
-      case 'clock': openView('clock'); break;
+      case 'clock': openView('clock'); say(m('clockStopped')); break;
+      case 'kclock': say(m('kitchenClock')); break;
+      case 'hclock': say(m('hallClock')); break;
       case 'flashlight': f.gotFlash = true; add('flashlight'); sfx.get(); say(m('gotFlash'), 'get'); break;
       case 'drawer':
         if (!f.drawerOpen) openView('drawerPad');
@@ -203,7 +244,7 @@
       case 'keypad': openView('doorPad'); break;
       default: handled = false;
     }
-    if (handled && sel && S.sel === sel && wasNoUse(hs, sel) && (sayCount === before || /^(window|shelf|desk|note|clock|stove|table|coat|shoes|photo|fridge|marieF|keypad|drawer|cupboard|cabinet|doorK|armchair|umbrella|marie|door|vent)$/.test(hs)) && !$('#view').classList.contains('on')) { sfx.ng(); say(m('noUse')); }
+    if (handled && sel && S.sel === sel && wasNoUse(hs, sel) && (sayCount === before || /^(window|shelf|desk|note|clock|kclock|hclock|stove|table|coat|shoes|photo|fridge|marieF|keypad|drawer|cupboard|cabinet|doorK|armchair|umbrella|marie|door|vent)$/.test(hs)) && !$('#view').classList.contains('on')) { sfx.ng(); say(m('noUse')); }
     renderGame(); save();
   }
 
@@ -278,8 +319,9 @@
     }));
   }
   function submitCode(name, code, disp) {
-    const right = name === 'drawerPad' ? DRAWER_CODE : DOOR_CODE;
-    if (code !== right) { disp.classList.add('bad'); sfx.ng(); say(m('codeWrong')); return; }
+    // The door accepts 10:25 written either way (1025 or 2225), since the ending says it was 10:25 at night.
+    const right = name === 'drawerPad' ? [DRAWER_CODE] : [DOOR_CODE, '2225'];
+    if (!right.includes(code)) { disp.classList.add('bad'); sfx.ng(); say(m('codeWrong')); return; }
     disp.classList.add('good');
     if (name === 'drawerPad') {
       S.f.drawerOpen = true; sfx.ok(); closeView(); say(m('drawerOpened'), 'get'); renderGame(); save();
@@ -344,11 +386,16 @@
     $('#endTitle').textContent = t.endTitle;
     $('#endArt').innerHTML = `<svg viewBox="0 0 800 300"><rect width="800" height="300" fill="#22304a"/><circle cx="660" cy="70" r="34" fill="#f3e7b5"/>
       <rect x="0" y="230" width="800" height="70" fill="#3a5a3a"/><path d="M300 230 L330 60 L470 60 L500 230Z" fill="#ffd98a" opacity=".35"/>
-      <rect x="330" y="60" width="140" height="170" fill="#ffe9b0" opacity=".5"/>${ART.cat(400, 260, 0.9, 'happy')}</svg>`;
+      <rect x="330" y="60" width="140" height="170" fill="#ffe9b0" opacity=".5"/>
+      <g transform="translate(560 232)"><rect x="-20" y="-44" width="13" height="44" fill="#3b3f46"/><rect x="7" y="-44" width="13" height="44" fill="#3b3f46"/><rect x="-24" y="-124" width="48" height="86" rx="16" fill="#5b6b7b"/>
+        <circle cx="0" cy="-142" r="20" fill="#d9b48f"/><path d="M-20 -146 q20 -26 40 0 q-20 -12 -40 0z" fill="#8a8a8a"/><circle cx="-7" cy="-142" r="2.2" fill="#2b2222"/><circle cx="7" cy="-142" r="2.2" fill="#2b2222"/>
+        <path d="M-7 -133 q7 6 14 0" stroke="#2b2222" stroke-width="2" fill="none"/><rect x="28" y="-42" width="36" height="42" rx="5" fill="#b8863b"/><path d="M38 -42 v-8 h16 v8" stroke="#6e4426" stroke-width="3" fill="none"/></g>
+      ${ART.cat(400, 260, 0.9, 'happy')}</svg>`;
     $('#endText').innerHTML = t.end.map(p => `<p>${esc(p)}</p>`).join('');
     $('#endStats').innerHTML = `<div><span>${esc(t.time)}</span><b>${min}:${String(sec).padStart(2, '0')}</b></div><div><span>${esc(t.hintsUsed)}</span><b>${S.hints}</b></div><div><span>${esc(t.rank)}</span><b class="rank">${rank}</b></div>`;
     $('#endThanks').textContent = t.thanks; $('#btnAgain').textContent = t.again;
     sfx.ok(); setTimeout(sfx.meow, 500);
+    stopAmbience();
     show('ending');
     return true;
   }
@@ -386,6 +433,7 @@
     $('#inv').addEventListener('click', (e) => { const b = e.target.closest('[data-item]'); if (b) clickItem(b.dataset.item); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeView(); $('#hint').classList.remove('on'); } });
     window.addEventListener('resize', fit);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAmbience(); else if (S && $('#game').classList.contains('on')) startAmbience(S.room); });
     window.addEventListener('beforeunload', () => { if (S && sessionStart) save(); });
     fit(); renderTitle();
   }

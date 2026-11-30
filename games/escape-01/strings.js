@@ -2,7 +2,7 @@
 window.STRINGS = {
   ja: {
     title: 'マリーと時計職人の家', subtitle: '短編脱出ゲーム', newGame: 'はじめから', cont: 'つづきから', langBtn: 'English',
-    pcNote: 'マウスで操作します（所要時間 約15〜25分）', start: 'はじめる', back: '戻る', ok: '決定', clear: '消す', close: '閉じる',
+    pcNote: 'マウスで操作します（所要時間 約10〜20分）', start: 'はじめる', back: '戻る', ok: '決定', clear: '消す', close: '閉じる',
     intro: ['時計職人のトーマさんから、旅行のあいだ猫のマリーの世話を頼まれた。', '夕方、書斎でひと息ついたとき、カチリと扉に鍵がかかる音がした。', '机の上には、トーマさんの字で書かれたメモが一枚。「退屈しないよう、少し遊びを用意しておいたよ。マリーと一緒に外へ出ておいで。」'],
     rooms: { study: '書斎', kitchen: '台所', hall: '玄関' },
     hintTitle: 'ヒント', hintMore: 'もっと詳しく', hintCount: '使ったヒント: {n}', hintLevel: 'ヒント {a} / {b}',
@@ -10,8 +10,8 @@ window.STRINGS = {
     items: {
       flashlight: ['懐中電灯', '電池が入っていない。'], flashOn: ['懐中電灯（点灯）', '明るく照らせる。'], battery: ['電池', '新品の電池。'],
       smallKey: ['小さな鍵', '金色の小さな鍵。'], kitchenKey: ['台所の鍵', '青い札がついた鍵。'], toy: ['猫じゃらし', 'ふわふわの羽がついている。'],
-      medal: ['首輪のメダル', 'マリーの首輪についていたメダル。記号が4つ刻まれている。'], magnet: ['魚の磁石', '冷蔵庫に貼ってあった、強力な磁石。'],
-      magnetStick: ['磁石つき猫じゃらし', '先に磁石をつけた。細いところに届きそうだ。'], screwdriver: ['ドライバー', 'ネジ回し。'], hallKey: ['玄関の鍵', '古くて重い真鍮の鍵。']
+      medal: ['首輪のメダル', 'マリーの首輪についていたメダル。記号が4つ、ばらばらに刻まれている。'], magnet: ['魚の磁石', '冷蔵庫に貼ってあった、強力な磁石。'],
+      magnetStick: ['磁石つき猫じゃらし', '先に磁石をつけた。細いところに届きそうだ。'], screwdriver: ['ドライバー', 'ネジ回し。'], hallKey: ['玄関の鍵', '古くて重い鉄の鍵。']
     },
     m: {
       window: '外はすっかり夜だ。窓ははめ殺しで開かない。', shelf: '本棚。色のついた本が何冊か目立っている。', desk: '机の上に、メモと懐中電灯がある。',
@@ -31,12 +31,14 @@ window.STRINGS = {
       doorLockedHall: '玄関の扉には鍵穴と、横にテンキーがある。', doorKeyUsed: '玄関の鍵を回した。カチャリ。あとはテンキーの番号だ。', doorNeedCode: '鍵は開いている。横のテンキーの番号が必要だ。',
       codeWrong: 'ブッ。番号が違うようだ。', codeOkNeedKey: 'ピッ。番号は合っている。でも鍵穴の鍵がまだかかっている。',
       noUse: 'ここでは使えないようだ。', cantCombine: 'その組み合わせはうまくいかない。', combinedFlash: '懐中電灯に電池を入れた。点いた！', combinedStick: '猫じゃらしの先に磁石をつけた。「磁石つき猫じゃらし」になった。',
-      flashOnSofa: '照らすなら、もう少し暗いところがいい。', marieNotNow: 'マリーは興味がなさそうだ。'
+      flashOnSofa: '照らすなら、もう少し暗いところがいい。', marieNotNow: 'マリーは興味がなさそうだ。',
+      clockStopped: '振り子が傾いたまま止まっている。ほかの部屋の時計は動いているのに。', kitchenClock: '台所の時計。カチコチと元気に動いている。', hallClock: '玄関の振り子時計。ゆっくり揺れている。',
+      howto: 'アイテムは、選んでから使いたい場所をクリック。2つ続けてクリックすると組み合わせられる。'
     },
     v: {
       note: ['赤　→　青　→　黄　→　緑', '— 引き出しの番号 —'],
       vent: ['玄関の番号は', '書斎の時計が', '止まった時刻。'],
-      fridgeNote: ['マリーのごはん', '朝と夜に1回ずつ', 'おやつは1日1回まで'],
+      fridgeNote: ['マリーの一日', '夜ふかしして お月さまを見る', '朝ごはんは お魚', '昼は庭をお散歩（足あと ぺたぺた）', '夜は お星さまを見て眠る'],
       photo: 'トーマさんとマリー',
       drawerPad: '引き出しの番号', doorPad: '玄関のテンキー', symbolLock: '戸棚の記号錠'
     },
@@ -47,18 +49,18 @@ window.STRINGS = {
       ['暗くて見えない場所があった。', '肘掛け椅子の下が真っ暗だった。', '点いた懐中電灯を選んで、肘掛け椅子をクリックしよう。'],
       ['手に入れた鍵の使い道は？', '書斎の扉は台所につながっている。', '「台所の鍵」を選んで、書斎の扉をクリックしよう。'],
       ['冷蔵庫の上のマリーを降ろしたい。', '猫が夢中になるおもちゃがあった。', '「猫じゃらし」を選んで、マリーをクリックしよう。'],
-      ['戸棚には記号の錠がついている。', 'マリーの首輪のメダルに、記号の順番が刻まれている。', '戸棚の記号を「月・魚・肉球・星」の順にそろえよう。'],
+      ['戸棚には記号の錠がついている。', '冷蔵庫のメモに、マリーの一日の順番が書いてある。メダルの記号と見比べよう。', '戸棚の記号を「月・魚・肉球・星」の順にそろえよう。'],
       ['台所の壁の通気口が気になる。', 'ネジを回す道具があった。', '「ドライバー」を選んで、通気口をクリックしよう。'],
       ['玄関の傘立ての底に何かある。', '冷蔵庫の磁石と、長い猫じゃらしを組み合わせられそうだ。', '持ち物で「魚の磁石」と「猫じゃらし」を組み合わせ、傘立てに使おう。'],
       ['玄関の扉には鍵穴がある。', '傘立てで見つけた鍵を使おう。', '「玄関の鍵」を選んで、玄関の扉をクリックしよう。'],
       ['通気口のメモに、番号のヒントがあった。', '書斎の壁の時計は止まっている。何時何分を指している？', 'テンキーに 1025（10時25分）を入れよう。']
     ],
-    end: ['玄関の扉が、ゆっくりと開いた。', '外では、旅行かばんを持ったトーマさんが笑っていた。「おかえり。マリーが懐いたなら、君はもう合格だ。」', 'マリーが足元で、満足そうにひと声鳴いた。'],
+    end: ['玄関の扉が、ゆっくりと開いた。', '外では、旅行かばんを持ったトーマさんが笑っていた。「扉は時計仕掛けで閉まるようにしておいたんだ。書斎の時計は、私が帰る時刻、夜の10時25分で止めておいた。ぴったりだろう？」', '「マリーが懐いたなら、君はもう合格だ。」マリーが足元で、満足そうにひと声鳴いた。'],
     endTitle: '脱出成功', time: 'クリア時間', hintsUsed: '使ったヒント', rank: 'ランク', again: 'タイトルへ戻る', thanks: '遊んでくれてありがとう！'
   },
   en: {
     title: "Marie and the Clockmaker's House", subtitle: 'A short escape game', newGame: 'New game', cont: 'Continue', langBtn: '日本語',
-    pcNote: 'Play with a mouse (about 15–25 minutes)', start: 'Start', back: 'Back', ok: 'Enter', clear: 'Clear', close: 'Close',
+    pcNote: 'Play with a mouse (about 10–20 minutes)', start: 'Start', back: 'Back', ok: 'Enter', clear: 'Clear', close: 'Close',
     intro: ['Toma the clockmaker asked you to look after his cat, Marie, while he is away.', 'In the evening, as you rest in the study, you hear a click. The door has locked.', 'On the desk is a note in Toma\'s handwriting: "I left you a little game so you won\'t get bored. Find your way outside with Marie."'],
     rooms: { study: 'Study', kitchen: 'Kitchen', hall: 'Entrance' },
     hintTitle: 'Hint', hintMore: 'Show more', hintCount: 'Hints used: {n}', hintLevel: 'Hint {a} / {b}',
@@ -66,8 +68,8 @@ window.STRINGS = {
     items: {
       flashlight: ['Flashlight', 'It has no battery.'], flashOn: ['Flashlight (on)', 'It shines brightly.'], battery: ['Battery', 'A brand-new battery.'],
       smallKey: ['Small key', 'A small golden key.'], kitchenKey: ['Kitchen key', 'A key with a blue tag.'], toy: ['Cat teaser', 'A wand with fluffy feathers.'],
-      medal: ['Collar medal', "The medal from Marie's collar. Four symbols are engraved on it."], magnet: ['Fish magnet', 'A strong magnet from the fridge.'],
-      magnetStick: ['Magnet teaser', 'A teaser with a magnet on the tip. It can reach narrow places.'], screwdriver: ['Screwdriver', 'For turning screws.'], hallKey: ['Front door key', 'An old, heavy brass key.']
+      medal: ['Collar medal', "The medal from Marie's collar. Four symbols are engraved on it in no particular order."], magnet: ['Fish magnet', 'A strong magnet from the fridge.'],
+      magnetStick: ['Magnet teaser', 'A teaser with a magnet on the tip. It can reach narrow places.'], screwdriver: ['Screwdriver', 'For turning screws.'], hallKey: ['Front door key', 'An old, heavy iron key.']
     },
     m: {
       window: 'It is already night outside. The window does not open.', shelf: 'A bookshelf. A few colored books stand out.', desk: 'There is a note and a flashlight on the desk.',
@@ -87,12 +89,14 @@ window.STRINGS = {
       doorLockedHall: 'The front door has a keyhole and a keypad beside it.', doorKeyUsed: 'You turn the front door key. Click. Now the keypad code.', doorNeedCode: 'The lock is open. You need the code for the keypad.',
       codeWrong: 'Beep. Wrong code.', codeOkNeedKey: 'Beep. The code is right, but the keyhole is still locked.',
       noUse: 'That does not work here.', cantCombine: 'Those do not go together.', combinedFlash: 'You put the battery in the flashlight. It works!', combinedStick: 'You attached the magnet to the teaser. You made a "Magnet teaser".',
-      flashOnSofa: 'It would be better to light a darker place.', marieNotNow: 'Marie does not seem interested.'
+      flashOnSofa: 'It would be better to light a darker place.', marieNotNow: 'Marie does not seem interested.',
+      clockStopped: 'The pendulum is stuck at an angle. This clock has stopped, though the others in the house are running.', kitchenClock: 'The kitchen clock. It ticks along happily.', hallClock: 'A pendulum clock in the entrance. It swings slowly.',
+      howto: 'Select an item, then click where to use it. Click two items in a row to combine them.'
     },
     v: {
       note: ['Red  →  Blue  →  Yellow  →  Green', '— the drawer code —'],
       vent: ['The front door code is', 'the time when the', 'study clock stopped.'],
-      fridgeNote: ["Marie's meals", 'Once in the morning, once at night', 'One treat a day at most'],
+      fridgeNote: ["Marie's day", 'Stays up late to watch the moon', 'Fish for breakfast', 'A walk in the garden (paw prints!)', 'Falls asleep under the stars'],
       photo: 'Toma and Marie',
       drawerPad: 'Drawer code', doorPad: 'Front door keypad', symbolLock: 'Cupboard symbol lock'
     },
@@ -103,13 +107,13 @@ window.STRINGS = {
       ['There was a place too dark to see.', 'It was pitch dark under the armchair.', 'Select the lit flashlight and click the armchair.'],
       ['What does the new key open?', 'The study door leads to the kitchen.', 'Select the "Kitchen key" and click the study door.'],
       ['You want Marie to come down from the fridge.', 'You have a toy that cats love.', 'Select the "Cat teaser" and click Marie.'],
-      ['The cupboard has a symbol lock.', "The medal from Marie's collar shows an order of symbols.", 'Set the cupboard symbols to moon, fish, paw, star.'],
+      ['The cupboard has a symbol lock.', "The note on the fridge describes Marie's day in order. Compare it with the medal's symbols.", 'Set the cupboard symbols to moon, fish, paw, star.'],
       ['The vent on the kitchen wall looks interesting.', 'You have a tool for screws.', 'Select the "Screwdriver" and click the vent.'],
       ['Something is at the bottom of the umbrella stand.', 'The fridge magnet and the long teaser could work together.', 'Combine the "Fish magnet" and the "Cat teaser", then use it on the umbrella stand.'],
       ['The front door has a keyhole.', 'Use the key from the umbrella stand.', 'Select the "Front door key" and click the front door.'],
       ['The note in the vent gave a clue to the code.', 'The study wall clock has stopped. What time does it show?', 'Enter 1025 (10:25) on the keypad.']
     ],
-    end: ['The front door slowly opens.', 'Outside, Toma stands with his suitcase, smiling. "Welcome back. If Marie trusts you, you passed."', 'At your feet, Marie lets out a happy meow.'],
+    end: ['The front door slowly opens.', 'Outside, Toma stands with his suitcase, smiling. "The doors were set to lock by clockwork. And I stopped the study clock at the time I\'d be home: 10:25 at night. Right on time, wasn\'t I?"', '"If Marie trusts you, you passed." At your feet, Marie lets out a happy meow.'],
     endTitle: 'You escaped!', time: 'Clear time', hintsUsed: 'Hints used', rank: 'Rank', again: 'Back to title', thanks: 'Thank you for playing!'
   }
 };

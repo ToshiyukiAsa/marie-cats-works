@@ -103,7 +103,7 @@
       ${row1}${shelfBooks}${row3}
       <rect x="50" y="190" width="220" height="10" fill="#6e4426"/><rect x="50" y="290" width="220" height="10" fill="#6e4426"/><rect x="50" y="390" width="220" height="10" fill="#6e4426"/>
       <rect x="70" y="420" width="70" height="90" rx="6" fill="#9b8a6e"/><circle cx="210" cy="470" r="34" fill="#6d7f67"/></g>
-    <g class="hs" data-hs="clock">${clockFace(480, 170, 52, 10, 25)}<rect x="474" y="230" width="12" height="40" fill="#8a5a2b"/><circle cx="480" cy="280" r="12" fill="#e3b341"/></g>
+    <g class="hs" data-hs="clock"><g transform="rotate(22 480 226)"><rect x="477" y="226" width="6" height="46" fill="#8a5a2b"/><circle cx="480" cy="276" r="12" fill="#e3b341"/></g>${clockFace(480, 170, 52, 10, 25)}</g>
     <g class="hs" data-hs="desk"><rect x="330" y="372" width="320" height="30" rx="4" fill="#8f5d35"/><rect x="340" y="400" width="20" height="132" fill="#6e4426"/><rect x="620" y="400" width="20" height="132" fill="#6e4426"/>
       <path d="M590 372 L600 300 L640 300 L650 372Z" fill="#c9a96e"/><path d="M582 300 L658 300 L636 262 L604 262Z" fill="#e8c77a"/></g>
     <g class="hs" data-hs="drawer">${drawer}</g>
@@ -149,6 +149,7 @@
       <rect x="540" y="320" width="90" height="34" rx="8" fill="#b4483c"/></g>
     <g class="hs" data-hs="cupboard">${cupboard}</g>
     <g class="hs" data-hs="vent">${vent}</g>
+    <g class="hs" data-hs="kclock">${clockFace(975, 105, 30, 8, 5)}<line x1="975" y1="112" x2="975" y2="80" stroke="#c0473c" stroke-width="1.6"><animateTransform attributeName="transform" type="rotate" from="0 975 105" to="360 975 105" dur="60s" repeatCount="indefinite"/></line></g>
     <g class="hs" data-hs="table"><rect x="740" y="400" width="280" height="22" rx="6" fill="#a8743f"/><rect x="760" y="420" width="16" height="116" fill="#7c5430"/><rect x="984" y="420" width="16" height="116" fill="#7c5430"/>
       <ellipse cx="820" cy="396" rx="44" ry="10" fill="#f4f4f4"/>${sym('fish', 820, 390, 34, '#8fa3b5')}<rect x="910" y="352" width="40" height="46" rx="6" fill="#4a8fb1" opacity=".8"/></g>
     <g class="hs" data-hs="toHall"><rect x="1080" y="150" width="160" height="390" fill="#2b2a33"/><rect x="1070" y="140" width="180" height="14" fill="#4b5a52"/><rect x="1070" y="150" width="12" height="390" fill="#4b5a52"/><rect x="1238" y="150" width="12" height="390" fill="#4b5a52"/>
@@ -165,12 +166,16 @@
     <g class="hs" data-hs="coat"><rect x="170" y="120" width="12" height="410" fill="#5a341c"/><rect x="130" y="520" width="92" height="12" rx="4" fill="#5a341c"/>
       <path d="M150 140 L202 140" stroke="#5a341c" stroke-width="8" stroke-linecap="round"/>
       <path d="M150 150 Q120 260 130 380 L190 380 Q196 260 176 150Z" fill="#3d5a6b"/><path d="M182 148 Q230 220 220 300 L186 300Z" fill="#b8863b"/></g>
+    <g class="hs" data-hs="hclock"><rect x="398" y="112" width="64" height="178" rx="10" fill="#6e4426" stroke="#4b2e1a" stroke-width="3"/><rect x="408" y="186" width="44" height="94" rx="4" fill="#2b1b10"/>
+      <g><line x1="430" y1="186" x2="430" y2="256" stroke="#c9a96e" stroke-width="3"/><circle cx="430" cy="260" r="9" fill="#e3b341"/><animateTransform attributeName="transform" type="rotate" values="-12 430 186;12 430 186;-12 430 186" dur="2s" repeatCount="indefinite"/></g>
+      ${clockFace(430, 150, 24, 4, 40)}</g>
     <g class="hs" data-hs="umbrella"><rect x="300" y="420" width="80" height="116" rx="8" fill="#4a6b5a"/><ellipse cx="340" cy="420" rx="40" ry="10" fill="#2a3b32"/>
       <line x1="320" y1="420" x2="306" y2="300" stroke="#2b2222" stroke-width="5"/><path d="M306 300 q-14 -4 -12 12" stroke="#2b2222" stroke-width="5" fill="none"/>
       <path d="M350 420 L370 330 L392 340 Z" fill="#c0473c"/><line x1="370" y1="330" x2="374" y2="314" stroke="#2b2222" stroke-width="4"/></g>
     <g class="hs" data-hs="door"><rect x="510" y="100" width="260" height="440" rx="6" fill="#4b2e1a" stroke="#2f1c10" stroke-width="6"/>
       <rect x="540" y="130" width="200" height="150" rx="4" fill="none" stroke="#2f1c10" stroke-width="4"/><rect x="540" y="300" width="200" height="200" rx="4" fill="none" stroke="#2f1c10" stroke-width="4"/>
-      <path d="M580 150 h120 v100 h-120z" fill="#a9c6d8" opacity=".35"/>
+      <defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9dcef"/><stop offset="1" stop-color="#5d7690"/></linearGradient></defs>
+      <rect x="580" y="150" width="120" height="100" rx="3" fill="url(#glass)" opacity=".75"/><path d="M640 150 v100 M580 200 h120" stroke="#2f1c10" stroke-width="5"/><circle cx="672" cy="172" r="9" fill="#f3e7b5" opacity=".7"/>
       <circle cx="736" cy="330" r="12" fill="#e3b341"/><rect x="730" y="350" width="12" height="22" rx="3" fill="${f.doorKey ? '#e3b341' : '#1a1a1a'}"/></g>
     <g class="hs" data-hs="keypad"><rect x="800" y="290" width="70" height="100" rx="8" fill="#2f3b52"/><rect x="810" y="300" width="50" height="16" rx="3" fill="${f.codeOk ? '#3f8a5a' : '#9ad1b8'}"/>
       ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${812 + c * 16}" y="${324 + r * 20}" width="12" height="14" rx="2" fill="#c8d0dc"/>`).join('')).join('')}</g>
@@ -209,17 +214,16 @@
   }
 
   function medalView() {
-    const seq = ['moon', 'fish', 'paw', 'star'];
     return `<svg viewBox="0 0 800 460"><rect width="800" height="460" fill="#6d8a7a"/>
       <path d="M330 20 L400 120 L470 20" stroke="#c0392b" stroke-width="26" fill="none"/>
       <circle cx="400" cy="250" r="170" fill="#e3b341"/><circle cx="400" cy="250" r="150" fill="#f0c95a" stroke="#b8862a" stroke-width="5"/>
-      ${seq.map((s, i) => `<text x="${280 + i * 80}" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#7a5a1a">${i + 1}</text>${sym(s, 280 + i * 80, 262, 46, '#5a3e10')}`).join('')}</svg>`;
+      ${[['fish', 340, 196, -14], ['star', 462, 190, 10], ['paw', 336, 314, 8], ['moon', 470, 310, -18]].map(([n, x, y, r]) => `<g transform="rotate(${r} ${x} ${y})">${sym(n, x, y, 50, '#5a3e10')}</g>`).join('')}</svg>`;
   }
 
   function paperView(lines, bg) {
     return `<svg viewBox="0 0 800 460"><rect width="800" height="460" fill="${bg || '#3b3f46'}"/>
       <rect x="120" y="50" width="560" height="360" fill="#f4ecd8" transform="rotate(1.5 400 230)"/>
-      ${lines.map((l, i) => `<text x="400" y="${150 + i * 64}" text-anchor="middle" font-size="30" fill="#3b2f2f" transform="rotate(1.5 400 230)">${l}</text>`).join('')}</svg>`;
+      ${lines.map((l, i) => { const gap = lines.length > 3 ? 58 : 64, y0 = 236 - (lines.length - 1) * gap / 2; return `<text x="400" y="${y0 + i * gap}" text-anchor="middle" font-size="${lines.length > 3 && i === 0 ? 32 : lines.length > 3 ? 26 : 30}" font-weight="${lines.length > 3 && i === 0 ? 700 : 400}" fill="#3b2f2f" transform="rotate(1.5 400 230)">${l}</text>`; }).join('')}</svg>`;
   }
 
   function photoView(caption) {
