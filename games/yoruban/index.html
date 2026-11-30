@@ -178,7 +178,8 @@ input[type=range]{accent-color:var(--acc)}
   <div class="scr" id="sEnd">
     <h2 id="endTitle"></h2>
     <div class="memo"><p id="endText"></p></div>
-    <button class="btn big" data-home data-t="title"></button>
+    <div class="sub" id="endHint"></div>
+    <div class="row"><button class="btn big" data-stages data-t="stageSel"></button><button class="btn big" data-home data-t="title"></button></div>
   </div>
 </div>
 
@@ -189,7 +190,7 @@ const TXT={
 ja:{subtitle:"灰野ビル 夜間警備記録",new:"はじめから",cont:"ステージ選択",how:"遊び方",options:"設定",back:"もどる",headphones:"ヘッドホン推奨 ／ 約30分",
 hPatrolT:"見回る",hPatrol:"夜ごとに別のフロアを担当。下のタブか ← → で部屋を移動します。",
 hPhotoT:"見比べる",hPhoto:"「記録写真」ボタンか Space 長押しで、その部屋の正常な姿が見られます。",
-hReportT:"報告する",hReport:"違う所をクリックし、異変の種類（出現・消失・変色・変形）を選びます。消えた物は、元の場所をクリック。",
+hReportT:"報告する",hReport:"違う所をクリックし、異変の種類（出現・消失・変色・変形・移動）を選びます。消えた物は、元の場所をクリック。",
 hPresT:"気配",hPres:"異変を放置すると気配がたまり、満ちるとゲームオーバー。誤報でもたまります。6:00まで耐えれば夜明け。",
 hMech:"フロアごとの仕掛け",
 mPhoneT:"電話",mPhone:"鳴ったら電話をクリック。異変のある部屋を教えてくれ、気配も少し下がります。",
@@ -198,7 +199,7 @@ mBlackT:"停電",mBlack:"停電中は異変が増えやすく、気配も早く�
 hKeysT:"キー操作",hKeys:"← → / A D：移動　Space：記録写真\n1〜4：異変の種類　Esc：一時停止",
 volume:"音量",scare:"驚かし演出",begin:"勤務開始",paused:"一時停止",resume:"再開",title:"タイトルへ",retry:"もう一度",
 presence:"気配",battery:"電池",pause:"停止",photo:"記録写真",night:"第{n}夜",stageSel:"ステージ選択",locked:"未開放",best:"最高",
-whatKind:"異変の種類は？",cat:{a:"出現",m:"消失",c:"変色",s:"変形"},
+whatKind:"異変の種類は？",cat:{a:"出現",m:"消失",c:"変色",s:"変形・移動"},
 reported:"異変を報告した",nothing:"異常は見当たらない……",catWrong:"何かがおかしい……でも種類が違う",cool:"少し落ち着こう……",
 phoneHint:"電話の声：「……{r}を、見て……」",phoneNone:"電話の声：「……今は、静か……」",charged:"懐中電灯を充電した",batLow:"電池が切れそうだ",
 blackout:"停電！ ブレーカーを探せ",restored:"電気が戻った",breakerOk:"ブレーカーは正常だ",
@@ -215,11 +216,12 @@ memos:["前任者のメモ：\n\nようこそ灰野ビルへ。仕事は簡単�
 "前任者のメモ：\n\n3Fはよく停電する。階段のブレーカーを上げれば戻る。\n暗い間は、あれが増える。\nわたしの写真には、知らない人が増えていた。",
 "前任者のメモ：\n\n最後は屋上と警備室。ビル全体がおかしくなっている。\n朝まで見届けてくれたら、わたしもやっと帰れる。\nどうか、最後まで。"],
 endGoodT:"夜明け",endGood:"6:00。最後の異変が消えた。\n\n受付の記録写真に、見覚えのない人影が写っていた。\nけれど今は、その人影が小さく手を振って、\n朝の光の中に薄れていくのが見えた。\n\n「ありがとう。やっと帰れる。」\n\n— 灰野ビル 夜間警備記録 了 —",
-endNormT:"引き継ぎ",endNorm:"6:00。どうにか朝を迎えた。\n\n帰り際、受付の記録写真を見た。\n警備室の椅子に、誰かが座っている。\n\nよく見ると、それは自分だった。\n\n— 灰野ビル 夜間警備記録 了 —\n（誤報・見逃しを減らすと、別の結末へ）"},
+endNormT:"引き継ぎ",endNorm:"6:00。どうにか朝を迎えた。\n\n帰り際、受付の記録写真を見た。\n警備室の椅子に、誰かが座っている。\n\nよく見ると、それは自分だった。\n\n— 灰野ビル 夜間警備記録 了 —",
+endHint:"別の結末まで：各夜の最高記録で、誤報と見逃しの合計をあと{n}減らす（夜を選んで再挑戦できます）"},
 en:{subtitle:"Haino Building Night Watch Log",new:"New Game",cont:"Select Night",how:"How to Play",options:"Options",back:"Back",headphones:"Headphones recommended / about 30 min",
 hPatrolT:"Patrol",hPatrol:"Each night covers a different floor. Use the room tabs or ← → to move.",
 hPhotoT:"Compare",hPhoto:"Hold the Record Photo button or Space to see how the room should look.",
-hReportT:"Report",hReport:"Click what's different and choose the kind: Appeared, Missing, Color, or Shape. For missing things, click where they used to be.",
+hReportT:"Report",hReport:"Click what's different and choose the kind: Appeared, Missing, Color, or Shape / Moved. For missing things, click where they used to be.",
 hPresT:"Presence",hPres:"Unreported anomalies build Presence. When it fills, you're taken. False reports raise it too. Survive until 6:00.",
 hMech:"Floor mechanics",
 mPhoneT:"Phone",mPhone:"When it rings, click the phone. The voice tells you which room is wrong and calms the Presence a little.",
@@ -228,7 +230,7 @@ mBlackT:"Blackout",mBlack:"During a blackout anomalies come faster and Presence 
 hKeysT:"Keys",hKeys:"← → / A D: move   Space: Record Photo\n1–4: anomaly kind   Esc: pause",
 volume:"Volume",scare:"Jump scares",begin:"Start shift",paused:"Paused",resume:"Resume",title:"To title",retry:"Retry",
 presence:"Presence",battery:"Battery",pause:"Pause",photo:"Record Photo",night:"Night {n}",stageSel:"Select Night",locked:"Locked",best:"Best",
-whatKind:"What kind of anomaly?",cat:{a:"Appeared",m:"Missing",c:"Color",s:"Shape"},
+whatKind:"What kind of anomaly?",cat:{a:"Appeared",m:"Missing",c:"Color",s:"Shape / Moved"},
 reported:"Anomaly reported",nothing:"Nothing seems wrong...",catWrong:"Something is off... but not like that",cool:"Steady yourself...",
 phoneHint:"A voice: \"...look at the {r}...\"",phoneNone:"A voice: \"...it's quiet, for now...\"",charged:"Flashlight recharged",batLow:"The battery is dying",
 blackout:"Blackout! Find the breaker",restored:"Power restored",breakerOk:"The breaker looks fine",
@@ -245,11 +247,12 @@ memos:["Note from your predecessor:\n\nWelcome to the Haino Building. The job is
 "Note from your predecessor:\n\n3F loses power a lot. Flip the breaker on the stairs.\nWhile it's dark, they multiply.\nStrangers kept appearing in my photos.",
 "Note from your predecessor:\n\nLast is the rooftop and the guard room. The whole building is wrong now.\nIf you see it through to morning, I can finally go home.\nPlease. Until the end."],
 endGoodT:"Daybreak",endGood:"6:00. The last anomaly faded.\n\nIn the lobby's record photo stood a figure you didn't recognize.\nNow it waved, small, and faded into the morning light.\n\n\"Thank you. I can finally go home.\"\n\n— Haino Building Night Watch Log: End —",
-endNormT:"Handover",endNorm:"6:00. You made it to morning, somehow.\n\nOn your way out you checked the lobby's record photo.\nSomeone sits in the guard's chair.\n\nLook closer. It's you.\n\n— Haino Building Night Watch Log: End —\n(Fewer false reports and misses lead to another ending)"},
+endNormT:"Handover",endNorm:"6:00. You made it to morning, somehow.\n\nOn your way out you checked the lobby's record photo.\nSomeone sits in the guard's chair.\n\nLook closer. It's you.\n\n— Haino Building Night Watch Log: End —",
+endHint:"Another ending: cut your best-run false reports and misses by {n} more in total (replay any night from Select Night)"},
 zh:{subtitle:"灰野大楼 夜间警卫记录",new:"新游戏",cont:"选择夜晚",how:"玩法说明",options:"设置",back:"返回",headphones:"建议佩戴耳机 ／ 约30分钟",
 hPatrolT:"巡视",hPatrol:"每晚负责不同的楼层。用下方的房间标签或 ← → 移动。",
 hPhotoT:"对比",hPhoto:"长按「记录照片」按钮或 Space，可以看到房间正常的样子。",
-hReportT:"报告",hReport:"点击不同之处，并选择异常种类（出现・消失・变色・变形）。消失的东西请点击它原来的位置。",
+hReportT:"报告",hReport:"点击不同之处，并选择异常种类（出现・消失・变色・变形・移动）。消失的东西请点击它原来的位置。",
 hPresT:"气息",hPres:"放置异常会累积气息，满了就会游戏结束。误报也会增加气息。坚持到6:00就是天亮。",
 hMech:"各楼层的机关",
 mPhoneT:"电话",mPhone:"电话响了就点击它。会告诉你哪个房间有异常，气息也会稍微下降。",
@@ -258,7 +261,7 @@ mBlackT:"停电",mBlack:"停电时异常更容易出现，气息也上升得更�
 hKeysT:"按键",hKeys:"← → / A D：移动　Space：记录照片\n1〜4：异常种类　Esc：暂停",
 volume:"音量",scare:"惊吓演出",begin:"开始值班",paused:"已暂停",resume:"继续",title:"返回标题",retry:"再试一次",
 presence:"气息",battery:"电量",pause:"暂停",photo:"记录照片",night:"第{n}夜",stageSel:"选择夜晚",locked:"未解锁",best:"最佳",
-whatKind:"是哪种异常？",cat:{a:"出现",m:"消失",c:"变色",s:"变形"},
+whatKind:"是哪种异常？",cat:{a:"出现",m:"消失",c:"变色",s:"变形・移动"},
 reported:"已报告异常",nothing:"似乎没有异常……",catWrong:"确实不对劲……但种类不对",cool:"先冷静一下……",
 phoneHint:"电话里的声音：「……去看看{r}……」",phoneNone:"电话里的声音：「……现在，很安静……」",charged:"手电筒已充电",batLow:"电量快用完了",
 blackout:"停电了！快找电闸",restored:"电力恢复了",breakerOk:"电闸正常",
@@ -275,11 +278,12 @@ memos:["前任的留言：\n\n欢迎来到灰野大楼。工作很简单。\n巡
 "前任的留言：\n\n3F经常停电。拉起楼梯的电闸就能恢复。\n黑暗的时候，那些东西会变多。\n我的照片里，多了一些陌生人。",
 "前任的留言：\n\n最后是屋顶和警卫室。整栋大楼都不对劲了。\n如果你能坚持到早上，我也终于可以回家了。\n拜托了，请坚持到最后。"],
 endGoodT:"黎明",endGood:"6:00。最后的异常消失了。\n\n前台的记录照片里，有一个陌生的人影。\n但现在，那个人影轻轻挥了挥手，\n在晨光中渐渐消散。\n\n「谢谢你。我终于可以回家了。」\n\n— 灰野大楼 夜间警卫记录 完 —",
-endNormT:"交接",endNorm:"6:00。总算迎来了早晨。\n\n离开时，你看了一眼前台的记录照片。\n警卫室的椅子上坐着一个人。\n\n仔细一看，那是你自己。\n\n— 灰野大楼 夜间警卫记录 完 —\n（减少误报和漏报，会迎来另一个结局）"},
+endNormT:"交接",endNorm:"6:00。总算迎来了早晨。\n\n离开时，你看了一眼前台的记录照片。\n警卫室的椅子上坐着一个人。\n\n仔细一看，那是你自己。\n\n— 灰野大楼 夜间警卫记录 完 —",
+endHint:"另一个结局：按各夜最佳记录，误报与漏报合计再减少{n}个（可在选择夜晚中重玩）"},
 ko:{subtitle:"하이노 빌딩 야간 경비 기록",new:"새 게임",cont:"밤 선택",how:"플레이 방법",options:"설정",back:"돌아가기",headphones:"헤드폰 권장 ／ 약 30분",
 hPatrolT:"순찰",hPatrol:"밤마다 다른 층을 맡습니다. 아래 방 탭이나 ← →로 이동합니다.",
 hPhotoT:"비교",hPhoto:"「기록 사진」 버튼이나 Space를 길게 누르면 방의 정상적인 모습을 볼 수 있습니다.",
-hReportT:"보고",hReport:"다른 곳을 클릭하고 이상 현상의 종류(출현・소실・변색・변형)를 고릅니다. 사라진 물건은 원래 있던 자리를 클릭.",
+hReportT:"보고",hReport:"다른 곳을 클릭하고 이상 현상의 종류(출현・소실・변색・변형・이동)를 고릅니다. 사라진 물건은 원래 있던 자리를 클릭.",
 hPresT:"기척",hPres:"이상 현상을 방치하면 기척이 쌓이고, 가득 차면 게임 오버. 오보도 기척을 올립니다. 6:00까지 버티면 새벽.",
 hMech:"층별 장치",
 mPhoneT:"전화",mPhone:"전화가 울리면 클릭하세요. 이상 현상이 있는 방을 알려 주고, 기척도 조금 내려갑니다.",
@@ -288,7 +292,7 @@ mBlackT:"정전",mBlack:"정전 중에는 이상 현상이 늘기 쉽고 기척�
 hKeysT:"키 조작",hKeys:"← → / A D: 이동　Space: 기록 사진\n1〜4: 이상 종류　Esc: 일시정지",
 volume:"음량",scare:"놀래키기 연출",begin:"근무 시작",paused:"일시정지",resume:"재개",title:"타이틀로",retry:"다시 하기",
 presence:"기척",battery:"배터리",pause:"정지",photo:"기록 사진",night:"{n}일째 밤",stageSel:"밤 선택",locked:"잠김",best:"최고",
-whatKind:"어떤 이상 현상인가?",cat:{a:"출현",m:"소실",c:"변색",s:"변형"},
+whatKind:"어떤 이상 현상인가?",cat:{a:"출현",m:"소실",c:"변색",s:"변형・이동"},
 reported:"이상 현상을 보고했다",nothing:"이상은 보이지 않는다……",catWrong:"뭔가 이상하다……하지만 종류가 다르다",cool:"잠깐 진정하자……",
 phoneHint:"전화 속 목소리: 「……{r}을, 봐……」",phoneNone:"전화 속 목소리: 「……지금은, 조용해……」",charged:"손전등을 충전했다",batLow:"배터리가 다 되어 간다",
 blackout:"정전! 차단기를 찾아라",restored:"전기가 돌아왔다",breakerOk:"차단기는 정상이다",
@@ -305,7 +309,8 @@ memos:["전임자의 메모:\n\n하이노 빌딩에 온 것을 환영해요. 일
 "전임자의 메모:\n\n3F는 자주 정전돼요. 계단의 차단기를 올리면 돌아와요.\n어두운 동안에는 그것들이 늘어나요.\n내 사진에는 모르는 사람이 늘어 있었어요.",
 "전임자의 메모:\n\n마지막은 옥상과 경비실. 건물 전체가 이상해졌어요.\n아침까지 지켜봐 준다면, 나도 드디어 집에 갈 수 있어요.\n부디, 끝까지."],
 endGoodT:"새벽",endGood:"6:00. 마지막 이상 현상이 사라졌다.\n\n접수처의 기록 사진에 낯선 사람의 그림자가 찍혀 있었다.\n하지만 지금, 그 그림자가 작게 손을 흔들며\n아침 햇살 속으로 옅어져 가는 것이 보였다.\n\n「고마워요. 이제야 집에 갈 수 있어요.」\n\n— 하이노 빌딩 야간 경비 기록 끝 —",
-endNormT:"인수인계",endNorm:"6:00. 어떻게든 아침을 맞이했다.\n\n돌아가는 길에 접수처의 기록 사진을 보았다.\n경비실 의자에 누군가가 앉아 있다.\n\n자세히 보니, 그것은 나 자신이었다.\n\n— 하이노 빌딩 야간 경비 기록 끝 —\n（오보와 놓친 것을 줄이면 다른 결말로）"}
+endNormT:"인수인계",endNorm:"6:00. 어떻게든 아침을 맞이했다.\n\n돌아가는 길에 접수처의 기록 사진을 보았다.\n경비실 의자에 누군가가 앉아 있다.\n\n자세히 보니, 그것은 나 자신이었다.\n\n— 하이노 빌딩 야간 경비 기록 끝 —",
+endHint:"다른 결말까지: 각 밤의 최고 기록에서 오보와 놓친 것의 합계를 {n}개 더 줄이기 (밤 선택에서 다시 도전 가능)"}
 };
 /* ================= storage ================= */
 const store={get(k,d){try{const v=localStorage.getItem("yoruban."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("yoruban."+k,JSON.stringify(v))}catch(e){}}};
@@ -505,10 +510,10 @@ for(const k in RD)RD[k].objs.forEach(o=>o.rid=k);
 /* ================= stages ================= */
 const STAGES=[null,
  {rooms:[{id:"lobby"},{id:"hall"}],interval:30,first:12,rate:.30,types:"amc",mech:[],icon:"walk"},
- {rooms:[{id:"office"},{id:"meeting"},{id:"kitchen"}],interval:27,first:10,rate:.32,types:"amcv",mech:["phone"],icon:"phone"},
- {rooms:[{id:"archive"},{id:"server"},{id:"storage"}],interval:26,first:10,rate:.32,types:"amcvf",mech:["dark"],icon:"flash"},
- {rooms:[{id:"infirmary"},{id:"locker"},{id:"stair"}],interval:24,first:9,rate:.34,types:"amcvf",mech:["blackout"],icon:"bolt"},
- {rooms:[{id:"rooftop"},{id:"guard"},{id:"lobby",tint:"rgba(150,20,30,.16)"},{id:"office",tint:"rgba(150,20,30,.16)"}],interval:21,first:8,rate:.36,types:"amcvfg",mech:["phone","blackout"],icon:"eye"}];
+ {rooms:[{id:"office"},{id:"meeting"},{id:"kitchen"}],interval:25,first:10,rate:.32,types:"amcv",mech:["phone"],icon:"phone"},
+ {rooms:[{id:"archive"},{id:"server"},{id:"storage"}],interval:22,first:10,rate:.32,types:"amcvf",mech:["dark"],icon:"flash"},
+ {rooms:[{id:"infirmary"},{id:"locker"},{id:"stair"}],interval:19,first:9,rate:.34,types:"amcvf",mech:["blackout"],icon:"bolt",dbl:.25},
+ {rooms:[{id:"rooftop"},{id:"guard"},{id:"lobby",tint:"rgba(150,20,30,.16)"},{id:"office",tint:"rgba(150,20,30,.16)"}],interval:16,first:8,rate:.36,types:"amcvfg",mech:["phone","blackout"],icon:"eye",dbl:.4}];
 const HOUR=40,CATOF={a:"a",m:"m",c:"c",v:"s",f:"s",g:"s"},ACTMECH={phone:"phone",charger:"dark",breaker:"blackout"};
 /* ================= state ================= */
 let ST=null,S=null,stageObjs=[];
@@ -518,7 +523,7 @@ function newState(n,tut){
  ST=STAGES[n];anom.clear();stageObjs=[];
  ST.rooms.forEach((r,i)=>RD[r.id].objs.forEach(o=>{o.ri=i;stageObjs.push(o)}));
  return{n,time:0,room:0,next:ST.first,found:0,wrong:0,pres:0,peak:0,score:0,photo:false,photoT:0,cool:0,burst:0,shake:0,fade:0,flick:0,over:false,hb:0,
-  ring:0,ringNext:20+Math.random()*10,ringSnd:0,bat:100,batWarn:false,blackout:false,boNext:30+Math.random()*12,mx:W/2,my:H/2,pop:null,tut:tut?0:-1,paused:false}
+  ring:0,ringNext:20+Math.random()*10,ringSnd:0,bat:100,batWarn:false,blackout:false,boNext:30+Math.random()*12,mx:W/2,my:H/2,pop:null,tut:tut?0:-1,paused:false,scareAt:n>=2?HOUR*6*(.25+Math.random()*.5):1e9,ghost:0,ghostX:0}
 }
 /* ================= audio ================= */
 let AC=null,master=null,drone=null,noiseBuf=null;
@@ -540,6 +545,7 @@ function sTone(freq,dur,vol,type="sine",to,delay=0){if(!AC)return;const o=AC.cre
 const SFX={
  step(){sNoise(.12,180,.25,.8);sNoise(.12,160,.2,.8)},
  stat(){sNoise(.35,2400,.18,.6)},
+ jolt(){sNoise(.5,700,.45,.4);sTone(420,.5,.18,"sawtooth",140);sTone(56,.6,.3,"sine",40)},
  ok(){sNoise(.25,3000,.12,.5);sTone(660,.25,.06);sTone(990,.3,.05,"sine",0,.09)},
  bad(){sTone(98,.35,.12,"square",70)},
  far(){sTone(140+Math.random()*60,1.2,.035,"sine",90)},
@@ -581,22 +587,23 @@ function render(){
  const danger=S.pres/100;
  if(S.photo){
   drawRoom(S.room,true);
-  ctx.globalCompositeOperation="saturation";R(0,0,W,H,"#808080");ctx.globalCompositeOperation="multiply";R(0,0,W,H,"#e8c890");ctx.globalCompositeOperation="source-over";
+  R(0,0,W,H,"rgba(232,200,144,.10)");
   R(0,0,W,6,"#d9cfb6");R(0,H-6,W,6,"#d9cfb6");R(0,0,6,H,"#d9cfb6");R(W-6,0,6,H,"#d9cfb6");
  }else{
   drawRoom(S.room,false);
   if(has("dark")){
-   const rad=S.bat>0?(S.bat<20&&Math.random()<.15?30:58):(Math.random()<.3?8:18);
+   const rad=S.bat>0?(S.bat<20&&Math.random()<.15?30:58):(Math.random()<.3?14:26);
    dctx.globalCompositeOperation="source-over";dctx.clearRect(0,0,W,H);dctx.fillStyle="rgba(0,0,0,.9)";dctx.fillRect(0,0,W,H);
    dctx.globalCompositeOperation="destination-out";const g=dctx.createRadialGradient(S.mx,S.my,rad*.35,S.mx,S.my,rad);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");dctx.fillStyle=g;dctx.fillRect(0,0,W,H);
    ctx.drawImage(darkC,0,0);
    const ch=curObjs().find(o=>o.act==="charger");if(ch){R(ch.x+3,ch.y+14,3,2,"#e0b44a");C(ch.x+4,ch.y+15,5,"rgba(224,180,74,.18)")}
   }
-  if(S.blackout){R(0,0,W,H,"rgba(2,2,10,.86)");const b=curObjs().find(o=>o.act==="breaker");if(b){ctx.save();breakerDraw(b);ctx.restore()}}
+  if(S.blackout){R(0,0,W,H,"rgba(2,2,10,.72)");const b=curObjs().find(o=>o.act==="breaker");if(b){ctx.save();breakerDraw(b);ctx.restore()}}
  }
+ if(S.ghost>0&&!S.photo){const k=S.ghost/.7,x=S.ghostX,s=1.6+(1-k)*.8;ctx.save();ctx.globalAlpha=Math.min(1,k*2);ctx.translate(x,H);ctx.scale(s,s);E(0,-74,13,15,"#060508");R(-16,-60,32,60,"#060508");R(-6,-77,3,2,"#e9e3d6");R(4,-77,3,2,"#e9e3d6");ctx.restore()}
  ctx.setTransform(1,0,0,1,0,0);
  if(S.flick>0)R(0,0,W,H,"rgba(0,0,0,.45)");
- ctx.globalAlpha=.05+danger*.18+(S.burst>0?.5*S.burst:0);ctx.drawImage(noise[(performance.now()/60|0)%3],0,0);ctx.globalAlpha=1;
+ ctx.globalAlpha=.04+danger*.08+(S.burst>0?.5*S.burst:0);ctx.drawImage(noise[(performance.now()/60|0)%3],0,0);ctx.globalAlpha=1;
  ctx.drawImage(vig,0,0);
  if(danger>.6){ctx.fillStyle=`rgba(120,0,0,${(danger-.6)*.35+.05*Math.sin(performance.now()/300)})`;ctx.fillRect(0,0,W,H)}
  for(let y=0;y<H;y+=2){ctx.fillStyle="rgba(0,0,0,.12)";ctx.fillRect(0,y,W,1)}
@@ -652,7 +659,7 @@ function choose(cat){
   const a=anom.get(o);anom.delete(o);S.found++;const age=S.time-a.since;S.score+=100+Math.max(0,Math.round((45-age)*2));S.pres=Math.max(0,S.pres-6);
   S.burst=.8;SFX.ok();toast(t("reported"),"good");S.cool=.3;
  }else{
-  if(S.tut<0){S.wrong++;S.score-=60;S.pres=Math.min(100,S.pres+(o?5:9));S.cool=1.2}S.shake=.5;SFX.bad();toast(t(o?"catWrong":"nothing"),"bad");
+  if(S.tut<0){S.wrong++;S.score-=40;S.pres=Math.min(100,S.pres+(o?3:6));S.cool=.9}S.shake=.5;SFX.bad();toast(t(o?"catWrong":"nothing"),"bad");
  }
  updHud();
 }
@@ -677,7 +684,9 @@ function step(dt){
  if(has("dark")&&!S.photo){S.bat=Math.max(0,S.bat-1.4*dt);if(S.bat<20&&!S.batWarn){S.batWarn=true;SFX.beep();toast(t("batLow"),"bad")}}
  if(has("blackout")&&!S.blackout){S.boNext-=dt;if(S.boNext<=0){S.blackout=true;SFX.dark();toast(t("blackout"),"bad",2200);if(drone)drone.lp.frequency.value=120}}
  S.next-=dt*(S.blackout?1.6:1);
- if(S.next<=0){spawn();S.next=ST.interval*(.8+Math.random()*.4)}
+ if(S.time>=S.scareAt&&!S.photo&&!S.pop){S.scareAt=1e9;S.ghost=.7;S.ghostX=60+Math.random()*200;S.shake=cfg.scare?1:.4;S.burst=.9;cfg.scare?SFX.jolt():SFX.stat()}
+ S.ghost=Math.max(0,S.ghost-dt);
+ if(S.next<=0){spawn();if(ST.dbl&&Math.random()<ST.dbl)spawn();S.next=ST.interval*(.8+Math.random()*.4)}
  if(anom.size)S.pres+=anom.size*ST.rate*(S.blackout?1.5:1)*dt;else S.pres=Math.max(0,S.pres-.3*dt);
  S.peak=Math.max(S.peak,S.pres);
  if(S.pres>65){S.hb-=dt;if(S.hb<=0){SFX.heart();S.hb=S.pres>85?.7:1}}
@@ -690,7 +699,7 @@ const RV={S:4,A:3,B:2,C:1};
 function clearNight(){
  const left=anom.size,n=S.n;S.paused=true;closePop();stopDrone();hud(false);
  S.score+=300-left*80;const rank=rankOf(S.wrong,left,S.peak);
- progress.errs[n]=S.wrong+left;if(!progress.best[n]||RV[rank]>RV[progress.best[n]])progress.best[n]=rank;
+ progress.errs[n]=Math.min(progress.errs[n]??99,S.wrong+left);if(!progress.best[n]||RV[rank]>RV[progress.best[n]])progress.best[n]=rank;
  if(n<5)progress.unlocked=Math.max(progress.unlocked,n+1);saveP();
  $("clearTitle").textContent=t("clear",n);$("clearRank").textContent=rank;
  $("clearStats").innerHTML=`<span>${t("score")}</span><b>${Math.max(0,S.score)}</b><span>${t("found")}</span><b>${S.found}</b><span>${t("wrong")}</span><b>${S.wrong}</b><span>${t("left")}</span><b>${left}</b><span>${t("peak")}</span><b>${Math.round(S.peak)}%</b>`;
@@ -702,6 +711,7 @@ function ending(){
  let sum=0;for(let i=1;i<=5;i++)sum+=progress.errs[i]??3;
  const good=sum<=8;
  $("endTitle").textContent=good?t("endGoodT"):t("endNormT");$("endText").textContent=good?t("endGood"):t("endNorm");
+ $("endHint").textContent=good?"":t("endHint",sum-8);
  progress.done=true;saveP();S=null;ST=null;show("sEnd");
 }
 /* ================= tutorial ================= */
@@ -726,7 +736,7 @@ function tutCheck(){
 function tutEnd(){if(!S)return;if(S.tut===2||S.tut===3){anom.clear();closePop()}S.tut=-1;progress.tut=true;saveP();tutShow()}
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("show",s.id===id))}
+function show(id){clearTimeout(toastT);$("toast").className="";document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("show",s.id===id))}
 function hud(on){$("top").style.display=$("bot").style.display=on?"flex":"none";if(!on){$("tut").classList.remove("show");closePop()}}
 let toastT;function toast(s,kind="",ms=1300){const e=$("toast");e.textContent=s;e.className="show "+kind;clearTimeout(toastT);toastT=setTimeout(()=>e.className="",ms)}
 function buildTabs(){
@@ -764,7 +774,7 @@ function brief(n){
  $("tutOpt").style.display=n===1?"":"none";$("tutChk").checked=!progress.tut;
  show("sBrief");$("goBtn").onclick=()=>startNight(n,n===1&&$("tutChk").checked);
 }
-function startNight(n,tut){audioInit();if(AC&&AC.state==="suspended")AC.resume();S=newState(n,tut);buildTabs();show("");hud(true);startDrone();updHud();tutShow()}
+function startNight(n,tut){audioInit();clearTimeout(toastT);$("toast").className="";if(AC&&AC.state==="suspended")AC.resume();S=newState(n,tut);buildTabs();show("");hud(true);startDrone();updHud();tutShow()}
 $("newBtn").onclick=()=>{audioInit();brief(1)};
 $("contBtn").onclick=()=>{audioInit();stageSelect()};
 $("howBtn").onclick=()=>{howFrom="sTitle";show("sHow")};$("optBtn").onclick=()=>show("sOpt");
