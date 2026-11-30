@@ -25,6 +25,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--out') opt.out = args[++i];
   else if (a === '--all') opt.all = args[++i];
   else if (a === '--locale') opt.locale = args[++i];
+  else if (a === '--adapter') opt.adapter = args[++i];
   else opt.targets.push(a);
 }
 if (opt.all) {
@@ -91,6 +92,11 @@ async function testGame(browser, dir) {
   };
 
   const context = await browser.newContext({ viewport: VIEWPORTS[0], locale: opt.locale });
+  // window.QA を持たない作品は、ゲームのコードを変えずにアダプタで後付けする
+  // (--adapter 指定、または tools/qa/adapters/<フォルダ名>.js があれば自動で読み込む)
+  const here = path.dirname(new URL(import.meta.url).pathname);
+  const adapter = opt.adapter || [path.join(here, 'adapters', `${name}.js`)].find((f) => fs.existsSync(f));
+  if (adapter) await context.addInitScript({ path: adapter });
   const page = await context.newPage();
   let currentRepro = 'ページ読込時';
   page.on('pageerror', (e) => addIssue('critical', 'JS例外', String(e.message || e).slice(0, 300), currentRepro));
@@ -171,6 +177,7 @@ async function testGame(browser, dir) {
         return { ended: true, ending: s.ending, steps: i, log };
       }
       const acts = await waitFor(getActions);
+      if (!acts || !acts.length) { s = await getState(); if (isFinal(s)) { i--; continue; } } // 待つ間に終了画面へ移った
       if (!acts || !acts.length) {
         addIssue('critical', 'ソフトロック(操作できる手が無い)', `scene=${s.scene}`, `${policy} seed=${seed} 手順=${JSON.stringify(log.slice(-15))}`);
         return { ended: false, stuck: true, steps: i, log };
@@ -349,7 +356,7 @@ function toMarkdown(r) {
   if (!r.hasQA) L.push('- テスト用フック(window.QA)が無いため未確認');
   else {
     L.push(r.golden ? `- 攻略ルート: ${r.golden.ended ? `到達（${r.golden.ending}、${r.golden.steps}手）` : '**未到達**'}` : '- 攻略ルート: なし');
-    L.push(`- ランダムプレイ ${r.runs}回: 到達エンディング ${Object.keys(r.endingsReached).length}種 / 宣言 ${r.endingsDeclared.length}種、平均 ${r.avgStepsToEnd ?? '-'}手`);
+    L.push(`- 到達したエンディング(攻略ルート+ランダム${r.runs}回): 宣言 ${r.endingsDeclared.length}種中 ${r.endingsDeclared.filter((e) => r.endingsReached[e]).length}種（fail はゲームオーバー）`);
     for (const [e, v] of Object.entries(r.endingsReached)) L.push(`  - ${e}: ${v.count}回（最初の再現 seed=${v.firstSeed}）`);
     L.push(`- セーブ/ロード: ${{ ok: '正常', ng: '**異常**', not_tested: '対象外' }[r.saveLoad]}`);
   }
@@ -370,7 +377,7 @@ for (const t of opt.targets) {
   const r = await testGame(browser, t);
   summary.push(r);
   if (r.issues.some((i) => i.severity === 'critical')) hasCritical = true;
-  console.log(`${r.title}: ${r.verdict} ${r.score.total}/100 エンディング ${Object.keys(r.endingsReached).length}/${r.endingsDeclared.length} 問題 ${r.issues.length}件 → ${path.join(opt.out, r.game, 'report.md')}`);
+  console.log(`${r.title}: ${r.verdict} ${r.score.total}/100 エンディング ${r.endingsDeclared.length ? r.endingsDeclared.filter((e) => r.endingsReached[e]).length : Object.keys(r.endingsReached).length}/${r.endingsDeclared.length} 問題 ${r.issues.length}件 → ${path.join(opt.out, r.game, 'report.md')}`);
 }
 await browser.close();
 fs.mkdirSync(opt.out, { recursive: true });
