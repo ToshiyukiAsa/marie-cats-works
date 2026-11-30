@@ -10,6 +10,8 @@
 :root{--bg:#0b0a0e;--ink:#e9e3d6;--dim:#8f8899;--acc:#c94a4a;--panel:rgba(14,12,18,.82);--line:rgba(233,227,214,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"DotGothic16","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow:hidden;user-select:none}
+html[lang=zh-CN] body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif}
+html[lang=ko] body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR","WenQuanYi Zen Hei",sans-serif}
 #wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:16/9;width:min(100vw,177.78vh);background:#000}
 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;cursor:crosshair}
 .hud{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;padding:8px 12px;pointer-events:none;font-size:clamp(11px,1.6vw,16px)}
@@ -80,7 +82,7 @@ input[type=range]{accent-color:var(--acc)}
     <h2 data-t="options"></h2>
     <label class="opt"><span data-t="volume"></span><input type="range" id="vol" min="0" max="100"></label>
     <label class="opt"><span data-t="scare"></span><input type="checkbox" id="scare"></label>
-    <label class="opt"><span>Language / 言語</span><select id="lang" class="btn"><option value="ja">日本語</option><option value="en">English</option></select></label>
+    <label class="opt"><span>Language / 言語</span><select id="lang" class="btn"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select></label>
     <button class="btn big" data-back data-t="back"></button>
   </div>
 
@@ -147,11 +149,42 @@ memos:["Note from your predecessor:\n\nWelcome to the Haino Building. The job is
 "Note from your predecessor:\n\nI did this job for three years.\nIn my last week, a stranger appeared in the photos.\nIs your photo still empty?",
 "Note from your predecessor:\n\nTonight is the last night.\nIf you see it through to morning, I can finally go home.\nPlease. Until the end."],
 endGoodT:"Daybreak",endGood:"6:00. The last anomaly faded.\n\nIn the lobby's record photo stood a figure you didn't recognize.\nNow it waved, small, and faded into the morning light.\n\n\"Thank you. I can finally go home.\"\n\n— Haino Building Night Watch Log: End —",
-endNormT:"Handover",endNorm:"6:00. You made it to morning, somehow.\n\nOn your way out you checked the lobby's record photo.\nSomeone sits in the guard's chair.\n\nLook closer. It's you.\n\n— Haino Building Night Watch Log: End —\n(Fewer false reports and misses lead to another ending)"}
+endNormT:"Handover",endNorm:"6:00. You made it to morning, somehow.\n\nOn your way out you checked the lobby's record photo.\nSomeone sits in the guard's chair.\n\nLook closer. It's you.\n\n— Haino Building Night Watch Log: End —\n(Fewer false reports and misses lead to another ending)"},
+zh:{subtitle:"灰野大楼 夜间警卫记录",new:"新游戏",cont:"继续：第{n}夜",how:"玩法说明",options:"设置",back:"返回",headphones:"建议佩戴耳机 ／ 约30分钟",
+howText:"你是灰野大楼的夜班警卫。从0:00到6:00巡视四个房间。\n\n如果房间与「记录照片」不同，点击那个位置进行报告。\n若有四处异常未被报告……\n\n错误的报告会受到惩罚。\n\n操作：← → / A D 移动，长按 Space 查看记录照片，Esc 暂停",
+volume:"音量",scare:"惊吓演出",begin:"开始值班",paused:"已暂停",resume:"继续",quit:"返回标题",title:"返回标题",retry:"再试一次",
+presence:"气息",pause:"暂停",photo:"记录照片",night:"第{n}夜",
+overTitle:"被带走了",overText:"气息充满了整栋大楼。\n早上，警卫室里空无一人。",
+clear:"第{n}夜 天亮",found:"已报告的异常",wrong:"误报",left:"漏报",nextN:"前往第{n}夜",toEnd:"迎接最后的早晨",
+reported:"已报告异常",nothing:"似乎没有异常……",hint1:"与记录照片对比，点击不同之处",
+rooms:["前台","走廊","茶水间","资料室"],
+memos:["前任的留言：\n\n欢迎来到灰野大楼。工作很简单。\n巡视各个房间，发现与记录照片不同的地方就报告。\n报告之后，它就会恢复原状。\n只是，千万不要装作没看见。",
+"前任的留言：\n\n昨晚辛苦了。\n如果茶水间来了一只黑猫，不要喂它。\n那不是这栋楼的猫。",
+"前任的留言：\n\n从今晚开始，会出现「位置偏移」的东西。\n稍微移动了一点。朝向稍微不同。\n仔细看照片。",
+"前任的留言：\n\n我做这份工作做了三年。\n最后一周，照片里多了一个陌生人。\n你的照片里，还没有人吧？",
+"前任的留言：\n\n今晚是最后一夜。\n如果你能坚持到早上，我也终于可以回家了。\n拜托了，请坚持到最后。"],
+endGoodT:"黎明",endGood:"6:00。最后的异常消失了。\n\n前台的记录照片里，有一个陌生的人影。\n但现在，那个人影轻轻挥了挥手，\n在晨光中渐渐消散。\n\n「谢谢你。我终于可以回家了。」\n\n— 灰野大楼 夜间警卫记录 完 —",
+endNormT:"交接",endNorm:"6:00。总算迎来了早晨。\n\n离开时，你看了一眼前台的记录照片。\n警卫室的椅子上坐着一个人。\n\n仔细一看，那是你自己。\n\n— 灰野大楼 夜间警卫记录 完 —\n（减少误报和漏报，会迎来另一个结局）"},
+ko:{subtitle:"하이노 빌딩 야간 경비 기록",new:"새 게임",cont:"이어하기: {n}일째 밤",how:"플레이 방법",options:"설정",back:"돌아가기",headphones:"헤드폰 권장 ／ 약 30분",
+howText:"당신은 하이노 빌딩의 야간 경비원입니다. 0:00부터 6:00까지 네 개의 방을 순찰합니다.\n\n방의 모습이 「기록 사진」과 다르다면, 그곳을 클릭해 보고하세요.\n보고하지 않은 이상 현상이 네 개 쌓이면……\n\n잘못된 보고에는 페널티가 있습니다.\n\n조작: ← → / A D 이동, Space 길게 눌러 기록 사진, Esc 일시정지",
+volume:"음량",scare:"놀래키기 연출",begin:"근무 시작",paused:"일시정지",resume:"재개",quit:"타이틀로",title:"타이틀로",retry:"다시 하기",
+presence:"기척",pause:"정지",photo:"기록 사진",night:"{n}일째 밤",
+overTitle:"끌려갔다",overText:"기척이 건물을 가득 채웠다.\n아침, 경비실에는 아무도 없었다.",
+clear:"{n}일째 밤 새벽",found:"보고한 이상 현상",wrong:"오보",left:"놓친 것",nextN:"{n}일째 밤으로",toEnd:"마지막 아침으로",
+reported:"이상 현상을 보고했다",nothing:"이상은 보이지 않는다……",hint1:"기록 사진과 비교해서 다른 곳을 클릭",
+rooms:["접수처","복도","탕비실","자료실"],
+memos:["전임자의 메모:\n\n하이노 빌딩에 온 것을 환영해요. 일은 간단해요.\n각 방을 순찰하고, 기록 사진과 다른 곳이 있으면 보고하면 돼요.\n보고하면 원래대로 돌아와요.\n다만, 못 본 척만은 하지 마세요.",
+"전임자의 메모:\n\n어젯밤 수고했어요.\n탕비실에 검은 고양이가 와도 먹이는 주지 마세요.\n그건 이 빌딩의 고양이가 아니에요.",
+"전임자의 메모:\n\n오늘 밤부터 「위치가 어긋나는」 것이 나타나요.\n조금 움직여 있고, 방향이 조금 달라요.\n사진을 잘 보세요.",
+"전임자의 메모:\n\n나는 이 일을 3년 동안 했어요.\n마지막 주에, 사진 속에 모르는 사람이 늘어 있었어요.\n당신의 사진에는 아직 아무도 없나요?",
+"전임자의 메모:\n\n오늘 밤이 마지막이에요.\n아침까지 지켜봐 준다면, 나도 드디어 집에 갈 수 있어요.\n부디, 끝까지."],
+endGoodT:"새벽",endGood:"6:00. 마지막 이상 현상이 사라졌다.\n\n접수처의 기록 사진에 낯선 사람의 그림자가 찍혀 있었다.\n하지만 지금, 그 그림자가 작게 손을 흔들며\n아침 햇살 속으로 옅어져 가는 것이 보였다.\n\n「고마워요. 이제야 집에 갈 수 있어요.」\n\n— 하이노 빌딩 야간 경비 기록 끝 —",
+endNormT:"인수인계",endNorm:"6:00. 어떻게든 아침을 맞이했다.\n\n돌아가는 길에 접수처의 기록 사진을 보았다.\n경비실 의자에 누군가가 앉아 있다.\n\n자세히 보니, 그것은 나 자신이었다.\n\n— 하이노 빌딩 야간 경비 기록 끝 —\n（오보와 놓친 것을 줄이면 다른 결말로）"}
 };
 /* ============ storage ============ */
 const store={get(k,d){try{const v=localStorage.getItem("yoruban."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("yoruban."+k,JSON.stringify(v))}catch(e){}}};
-const cfg={vol:store.get("vol",70),scare:store.get("scare",true),lang:store.get("lang",(navigator.language||"ja").startsWith("ja")?"ja":"en")};
+const cfg={vol:store.get("vol",70),scare:store.get("scare",true),lang:store.get("lang",(()=>{const l=(navigator.language||"ja").toLowerCase();return l.startsWith("ja")?"ja":l.startsWith("zh")?"zh":l.startsWith("ko")?"ko":"en"})())};
+if(!TXT[cfg.lang])cfg.lang="en";
 let progress=store.get("progress",{night:1,errors:0});
 const t=(k,n)=>{let s=TXT[cfg.lang][k];return typeof s==="string"&&n!==undefined?s.replace("{n}",n):s};
 /* ============ icons (pixel SVG) ============ */
@@ -384,7 +417,7 @@ function updHud(){
  $("hint").textContent=S.hintT>0?t("hint1"):"";
 }
 function applyLang(){
- document.documentElement.lang=cfg.lang;
+ document.documentElement.lang=cfg.lang==="zh"?"zh-CN":cfg.lang;
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  const c=$("contBtn");c.textContent=t("cont",progress.night);c.style.display=progress.night>1?"":"none";
  updHud();
