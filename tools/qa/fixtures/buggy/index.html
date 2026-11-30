@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯台守の夜・バグ混入版（QA検出テスト用）</title>
+<style>
+  :root { --bg:#0d1420; --panel:#162234; --ink:#e8eef7; --sub:#9fb0c6; --accent:#f2c14e; --line:#26364d; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:15px/1.7 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:32px 16px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  h1 { font-size:16px; margin:0; letter-spacing:.08em; color:var(--accent); }
+  .bar { width:120px; height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--accent); transition:width .3s; }
+  .card { min-width:1500px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; min-height:180px; }
+  .text { white-space:pre-line; margin:0 0 16px; }
+  .choices { display:flex; flex-direction:column; gap:8px; }
+  button { font:inherit; color:var(--ink); background:#1d2d44; border:1px solid var(--line); border-radius:8px; padding:8px 12px; text-align:left; cursor:pointer; }
+  button:hover, button:focus-visible { border-color:var(--accent); outline:none; }
+  .inv { margin-top:12px; color:var(--sub); font-size:13px; }
+  .end { color:var(--accent); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>灯台守の夜</h1><div class="bar" title="進行度"><i id="prog"></i></div></header>
+  <section class="card">
+    <p class="text" id="text"></p>
+    <div class="choices" id="choices"></div>
+    <div class="inv" id="inv"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const SAVE = 'lighthouse-buggy-save-v1';
+  const KEYS = ['oil', 'log', 'mirror'];
+  const S = {
+    start:   { t: '嵐の夜。灯台の灯が消えた。沖には一隻の船影が見える。', c: [['階段を上る', 'stairs'], ['倉庫を調べる', 'storage'], ['地下へ降りる', 'trap']] },
+    trap: { t: '真っ暗で何も見えない。', c: [] },
+    storage: { t: '湿った倉庫。棚には古い道具が並んでいる。', c: s => [
+      !s.f.oil && ['油の缶を取る', 'storage', { oil: 1 }],
+      !s.f.log && ['古い航海日誌を読む', 'log'],
+      ['外へ出る', 'start']].filter(Boolean) },
+    log:     { t: '日誌の最後の頁「灯が尽きた夜は、鏡で月光を送れ」。日誌に挟まれた手鏡を見つけた。', c: [['手鏡を持って戻る', 'cellar', { log: 1, mirror: 1 }]] },
+    stairs:  { t: '螺旋階段の先、灯室のランプは冷え切っている。', c: s => [
+      s.f.oil && ['ランプに油を注いで点火する', 'END:good'],
+      s.f.mirror && ['雲の切れ間に手鏡を掲げる', 'END:secret'],
+      ['このまま夜明けを待つ', 'END:bad'],
+      ['階段を下りる', 'start']].filter(Boolean) },
+  };
+  const ENDINGS = {
+    good:   '灯が戻り、船は岩礁を避けて港へ入った。\n― 灯台守のエンディング ―',
+    secret: '鏡の光が雲間を走り、船が合図を返した。日誌の主も、こうして誰かを救ったのだろう。\n― 月光のエンディング ―',
+    bad:    '夜明け、沖に船の姿はなかった。\n― 静かな朝のエンディング ―',
+  };
+  let s;
+  const fresh = () => ({ scene: 'start', f: {}, ending: null });
+  const load = () => { try { return JSON.parse(localStorage.getItem(SAVE)) || fresh(); } catch { return fresh(); } };
+  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch {} };
+  const choices = () => {
+    if (s.ending) return [['はじめから', 'RESTART']];
+    const c = S[s.scene].c; return typeof c === 'function' ? c(s) : c;
+  };
+  const progress = () => s.ending ? 1 : KEYS.filter(k => s.f[k]).length / (KEYS.length + 1);
+  function go(label) {
+    const ch = choices().find(c => c[0] === label);
+    if (!ch) throw new Error('選択肢が見つかりません: ' + label);
+    const [, to, set] = ch;
+    if (to === 'RESTART') { s = fresh(); }
+    else if (to.startsWith('END:')) { s.ending = to.slice(4); }
+    else { Object.assign(s.f, set || {}); s.scene = to; }
+    save(); render();
+  }
+  function render() {
+    document.getElementById('text').innerHTML = s.ending ? `<span class="end">${ENDINGS[s.ending].replace(/\n/g, '<br>')}</span>` : S[s.scene].t;
+    const box = document.getElementById('choices'); box.innerHTML = '';
+    for (const [label] of choices()) { const b = document.createElement('button'); b.textContent = label; b.onclick = () => go(label); box.appendChild(b); }
+    document.getElementById('inv').textContent = '持ち物: ' + ([s.f.oil && '油', s.f.mirror && '手鏡'].filter(Boolean).join('・') || 'なし');
+    document.getElementById('prog').style.width = Math.round(progress() * 100) + '%';
+  }
+  document.addEventListener('keydown', e => {
+    const n = Number(e.key); const list = choices();
+    if (n >= 1 && n <= list.length) go(list[n - 1][0]);
+  });
+  s = load(); render();
+
+  // テスト用フック（AI社員のテストプレイが使う。製品版にも残してよい：プレイヤーには見えない）
+  const SOLVE = { start: 'storage', storage: '油の缶を取る', stairs: 'ランプに油を注いで点火する' };
+  window.QA = {
+    meta: { title: '灯台守の夜（バグ混入版）', genre: 'ノベル/脱出', endings: ['good', 'secret', 'bad'], save: true, maxSteps: 200 },
+    state: () => ({ scene: s.ending ? 'ending' : s.scene, ended: !!s.ending, ending: s.ending, progress: progress() }),
+    actions: () => s.ending ? [] : choices().map(c => c[0]),
+    act: (a) => go(a),
+    solve: () => {
+      if (s.ending) return null;
+      if (s.scene === 'start') return s.f.oil ? '階段を上る' : '倉庫を調べる';
+      if (s.scene === 'storage') return s.f.oil ? '外へ出る' : '油の缶を取る';
+      if (s.scene === 'log') return '手鏡を持って戻る';
+      return SOLVE[s.scene];
+    },
+    reset: () => { s = fresh(); save(); render(); },
+  };
+})();
+</script>
+</body>
+</html>
