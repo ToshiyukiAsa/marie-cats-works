@@ -347,7 +347,7 @@
     function confirmLeave() { leave(); }
 
     function finish(i, res) {
-      endInfo = { ok: true, ending: res.title || 'clear', res };
+      endInfo = { ok: true, ending: res.title || 'clear', endingId: res.endingId || 'clear', res };
       record(i, res);
       app.sfx('win');
       const m = $('<div></div>');
@@ -367,7 +367,7 @@
       if (current && current.pause) current.pause(true);
     }
     function failed(i, msg) {
-      endInfo = { ok: false, ending: 'fail', res: { text: msg } };
+      endInfo = { ok: false, ending: 'fail', endingId: 'fail', res: { text: msg } };
       app.sfx('bad');
       const m = $('<div></div>');
       m.appendChild($('<h2>' + app.t('failed') + '</h2>'));
@@ -390,10 +390,19 @@
 
     /* QA hook for automated play-testing (see docs/QA_HOOK.md) */
     window.QA = {
+      meta: {
+        title: app.L(cfg.title), genre: cfg.genre, levels: levels.length,
+        endings: genre.endings ? genre.endings(cfg) : ['clear'], // ids comparable with state().endingId
+        maxSteps: cfg.qaMaxSteps || 5000
+      },
+      reset() { // wipe progress (keeps language/volume/theme) and return to the title without reloading
+        closeModal(); const keep = { lang: state.lang, vol: state.vol, theme: state.theme }; save.reset();
+        Object.keys(keep).forEach((k) => save.set(k, keep[k])); MCW.debug.errors.length = 0; endInfo = null; title(); return true;
+      },
       state() {
         const q = current && current.qa;
         return { game: cfg.id, genre: cfg.genre, scene: endInfo ? 'result' : screen, level: curIndex, levels: levels.length,
-          ended: !!endInfo, cleared: !!(endInfo && endInfo.ok), ending: endInfo ? endInfo.ending : null,
+          ended: !!endInfo, cleared: !!(endInfo && endInfo.ok), ending: endInfo ? endInfo.ending : null, endingId: endInfo ? endInfo.endingId : null,
           progress: endInfo && endInfo.ok ? 1 : q && q.progress ? Math.max(0, Math.min(1, q.progress())) : 0, errors: MCW.debug.errors.slice() };
       },
       actions() {

@@ -4,9 +4,11 @@
 
 | 関数 | 戻り値 |
 |---|---|
-| `QA.state()` | `{ game, genre, scene:'title'|'levels'|'play'|'result', level, levels, ended, cleared, ending, progress:0..1, errors[] }` |
+| `QA.state()` | `{ game, genre, scene:'title'|'levels'|'play'|'result', level, levels, ended, cleared, ending, endingId, progress:0..1, errors[] }` |
 | `QA.actions()` | 今実行できる操作の配列（下表） |
 | `QA.act(action)` | 1手実行。無効な操作は `false` |
+| `QA.meta` | `{ title, genre, levels, endings:[エンディングID], maxSteps }`（ストーリー以外の endings は `['clear']`） |
+| `QA.reset()` | 進行状況を消してタイトルへ戻る（言語・音量・画面設定は保持、再読込不要） |
 | `QA.solve()` | 現在のステージを最短でクリアする「次の1手」。クリア演出中は `null`（少し待って再取得） |
 
 - `ending` はクリア時：ストーリーはエンディング名、その他は `'clear'`。失敗時は `'fail'`

@@ -81,9 +81,10 @@ for (const id of ids) {
           if (acts[0].type === 'choose') bits = Math.floor(bits / acts.length);
           QA.act(a);
         }
-        if (QA.state().ending) found.add(QA.state().ending);
+        if (QA.state().endingId) found.add(QA.state().endingId);
       }
-      return { found: found.size, total };
+      const declared = QA.meta.endings;
+      return { found: declared.filter((e) => found.has(e)).length, total: declared.length };
     });
     res.push(['all endings reachable', endings.found === endings.total, `${endings.found}/${endings.total}`]);
   }
@@ -101,6 +102,7 @@ for (const id of ids) {
     return { ok: true, n };
   });
   res.push(['monkey test (600 random actions)', monkey.ok, monkey.ok ? monkey.n + ' actions' : JSON.stringify(monkey)]);
+  res.push(['QA.reset clears progress', await page.evaluate(() => { QA.reset(); const s = QA.state(); let p = -1; try { p = Object.keys(JSON.parse(localStorage.getItem('mcw:' + s.game)).progress || {}).length; } catch (e) { p = 0; } return s.scene === 'title' && p === 0 && QA.meta.maxSteps > 0; })]);
   // narrow window (small laptop) — no horizontal overflow on the title screen
   await page.setViewportSize({ width: 1024, height: 600 });
   await page.evaluate(() => MCW.debug.title());

@@ -40,6 +40,7 @@
   function style() { if (!styled) { document.head.appendChild(MCW.el('<style>' + css + '</style>')); styled = true; } }
 
   MCW.genres.story = {
+    endings(cfg) { return Object.values(((cfg.levels || [])[0] || {}).nodes || {}).filter((n) => n.ending).map((n) => n.ending.id); },
     titleExtra(app, save) {
       style();
       const lv = (app.cfg.levels || [])[0]; if (!lv) return null;
@@ -103,7 +104,7 @@
         const got = app.save.get('endings', []); if (!got.includes(e.id)) { got.push(e.id); app.save.set('endings', got); }
         const total = Object.values(level.nodes).filter((n) => n.ending).length;
         app.audio.ambient(false);
-        ctx.complete({ title: app.L(e.title), stars: e.good ? 3 : e.stars || 2, text: app.t('ending') + ' ' + got.length + '/' + total });
+        ctx.complete({ endingId: e.id, title: app.L(e.title), stars: e.good ? 3 : e.stars || 2, text: app.t('ending') + ' ' + got.length + '/' + total });
       }
       box.addEventListener('click', advance);
       go(level.start);
