@@ -27,7 +27,7 @@ node tools/qa/selftest.mjs                  # ハーネス自体の自己テス�
 ```js
 window.QA = {
   meta: { title, genre, endings: ['good','bad'], save: true, maxSteps: 2000 },
-  state()   // → { scene, ended: boolean, ending: string|null, progress: 0..1 }
+  state()   // → { scene, ended: boolean, ending: string|null, endingId?: string, progress: 0..1, level?, levels?, cleared?, errors?: [] }
   actions() // → 今選べる操作の配列(文字列など、JSONにできる値)。終了時は []
   act(a)    // 操作を1つ実行(Promise可)
   solve()   // 任意: 攻略ルートの次の1手。無いとランダムプレイのみ

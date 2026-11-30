@@ -122,7 +122,8 @@ async function testGame(browser, dir) {
     if (!r.ok) { addIssue('critical', `QA.${fn}() で例外`, r.err.slice(0, 300), currentRepro); throw new HookError(r.err); }
     return r.v;
   };
-  const getState = () => hook('state');
+  // ending が表示名の作品は endingId(内部ID)を優先して meta.endings と照合する
+  const getState = async () => { const st = await hook('state'); if (st && st.endingId != null) st.ending = st.endingId; return st; };
   const getActions = () => hook('actions');
   const hardReload = async () => {
     await page.evaluate(() => { try { localStorage.clear(); } catch {} }).catch(() => {});
@@ -165,7 +166,8 @@ async function testGame(browser, dir) {
       if (isFinal(s)) {
         reportGameErrors(s);
         if (!s.ending) addIssue('major', '終了状態だがエンディング名が無い', `scene=${s.scene}`, `${policy} seed=${seed}`);
-        else if (declaredEndings.length && !declaredEndings.includes(s.ending)) addIssue('major', '未宣言のエンディング', s.ending, `${policy} seed=${seed}`);
+        // 失敗(ゲームオーバー)は宣言対象外
+        else if (declaredEndings.length && !declaredEndings.includes(s.ending) && s.cleared !== false) addIssue('major', '未宣言のエンディング', s.ending, `${policy} seed=${seed}`);
         return { ended: true, ending: s.ending, steps: i, log };
       }
       const acts = await waitFor(getActions);
