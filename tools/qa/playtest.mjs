@@ -5,7 +5,7 @@
 // フレームレートを自動で確認し、採点付きレポートを出力する。
 //
 // 使い方:
-//   node tools/qa/playtest.mjs <ゲームのフォルダ> [--runs 30] [--max-steps 3000] [--out qa-reports]
+//   node tools/qa/playtest.mjs <ゲームのフォルダ> [--runs 30] [--max-steps 3000] [--out qa-reports] [--locale ja-JP|en-US]
 //   node tools/qa/playtest.mjs --all <ゲームを並べたフォルダ>
 // 終了コード: 重大バグ(critical)があれば 1、なければ 0。
 
@@ -17,18 +17,19 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const args = process.argv.slice(2);
-const opt = { runs: 30, maxSteps: 3000, out: 'qa-reports', all: null, targets: [] };
+const opt = { locale: 'ja-JP', runs: 30, maxSteps: 3000, out: 'qa-reports', all: null, targets: [] };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--runs') opt.runs = Number(args[++i]);
   else if (a === '--max-steps') opt.maxSteps = Number(args[++i]);
   else if (a === '--out') opt.out = args[++i];
   else if (a === '--all') opt.all = args[++i];
+  else if (a === '--locale') opt.locale = args[++i];
   else opt.targets.push(a);
 }
 if (opt.all) {
   for (const d of fs.readdirSync(opt.all, { withFileTypes: true })) {
-    if (d.isDirectory() && fs.existsSync(path.join(opt.all, d.name, 'index.html'))) {
+    if (fs.existsSync(path.join(opt.all, d.name, 'index.html'))) {
       opt.targets.push(path.join(opt.all, d.name));
     }
   }
@@ -89,7 +90,7 @@ async function testGame(browser, dir) {
     issues.push({ key, severity, type, detail, repro: repro || null, count: 1 });
   };
 
-  const context = await browser.newContext({ viewport: VIEWPORTS[0] });
+  const context = await browser.newContext({ viewport: VIEWPORTS[0], locale: opt.locale });
   const page = await context.newPage();
   let currentRepro = 'ページ読込時';
   page.on('pageerror', (e) => addIssue('critical', 'JS例外', String(e.message || e).slice(0, 300), currentRepro));
@@ -131,9 +132,20 @@ async function testGame(browser, dir) {
   const resetGame = async (seed) => {
     const canReset = await page.evaluate(() => typeof window.QA?.reset === 'function').catch(() => false);
     if (canReset) {
-      try { await hook('reset', seed); const st = await getState(); if (!st.ended) return; } catch {}
+      try { await hook('reset', seed); const st = await getState(); if (!st.ended && (st.progress ?? 0) === 0) return; } catch {}
     }
     await hardReload();
+  };
+
+  // 複数ステージ制の作品では、途中ステージのクリアはエンディングではない(次へ進む)
+  const isFinal = (st) => st.ended && !(st.cleared && typeof st.levels === 'number' && typeof st.level === 'number' && st.level + 1 < st.levels);
+  // 演出中は手が無い/solveがnullのことがあるので、最大3秒待って取り直す
+  const waitFor = async (fn) => {
+    for (let k = 0; k < 30; k++) { const v = await fn(); if (v != null && !(Array.isArray(v) && !v.length)) return v; await page.waitForTimeout(100); }
+    return fn();
+  };
+  const reportGameErrors = (st) => {
+    if (Array.isArray(st.errors)) for (const e of st.errors) addIssue('critical', 'ゲーム内で記録されたエラー', String(e).slice(0, 300), currentRepro);
   };
 
   // 1プレイ(エピソード)を実行。policy: 'solve' = 攻略ルート / 'random' = ランダム
@@ -147,20 +159,37 @@ async function testGame(browser, dir) {
     let s = await getState();
     let lastProgress = s.progress ?? 0;
     let stagnant = 0;
-    for (let i = 0; i < (meta.maxSteps || opt.maxSteps); i++) {
-      if (s.ended) {
+    // 攻略ルートは作業系(清掃など)で手数が多いので上限を10倍にする
+    const cap = (meta.maxSteps || opt.maxSteps) * (policy === 'solve' ? 10 : 1);
+    for (let i = 0; i < cap; i++) {
+      if (isFinal(s)) {
+        reportGameErrors(s);
         if (!s.ending) addIssue('major', '終了状態だがエンディング名が無い', `scene=${s.scene}`, `${policy} seed=${seed}`);
         else if (declaredEndings.length && !declaredEndings.includes(s.ending)) addIssue('major', '未宣言のエンディング', s.ending, `${policy} seed=${seed}`);
         return { ended: true, ending: s.ending, steps: i, log };
       }
-      const acts = await getActions();
+      const acts = await waitFor(getActions);
       if (!acts || !acts.length) {
         addIssue('critical', 'ソフトロック(操作できる手が無い)', `scene=${s.scene}`, `${policy} seed=${seed} 手順=${JSON.stringify(log.slice(-15))}`);
         return { ended: false, stuck: true, steps: i, log };
       }
       let a;
-      if (policy === 'solve') a = await hook('solve');
-      else a = acts[Math.floor(r() * acts.length)];
+      if (policy === 'solve') {
+        a = await hook('solve');
+        // 演出中(クリア直後など)は null。状態が終了に変わるか次の手が出るまで最大3秒待つ
+        for (let k = 0; a == null && k < 30; k++) {
+          await page.waitForTimeout(100);
+          s = await getState();
+          if (isFinal(s)) break;
+          a = await hook('solve');
+        }
+        if (a == null && isFinal(s)) { i--; continue; }
+      }
+      else if (s.ended) {
+        // 途中ステージの結果画面: 先へ進む手を優先し、深い所までバグを探す
+        const fwd = acts.filter((x) => /next|continue|次/i.test(JSON.stringify(x)));
+        a = fwd.length && r() < 0.85 ? fwd[0] : acts[Math.floor(r() * acts.length)];
+      } else a = acts[Math.floor(r() * acts.length)];
       if (policy === 'solve' && (a === undefined || a === null)) {
         addIssue('major', '攻略ルートが途中で途切れた', `scene=${s.scene}`, `solve 手順=${JSON.stringify(log.slice(-15))}`);
         return { ended: false, steps: i, log };
@@ -174,8 +203,8 @@ async function testGame(browser, dir) {
         if (s.progress > lastProgress) { lastProgress = s.progress; stagnant = 0; } else stagnant++;
       }
     }
-    addIssue(policy === 'solve' ? 'critical' : 'minor', '手数上限までにエンディングへ到達せず', `${meta.maxSteps || opt.maxSteps}手 scene=${s.scene}`, `${policy} seed=${seed}`);
-    return { ended: false, steps: meta.maxSteps || opt.maxSteps, log, stagnant };
+    addIssue(policy === 'solve' ? 'critical' : 'minor', '手数上限までにエンディングへ到達せず', `${cap}手 scene=${s.scene}`, `${policy} seed=${seed}`);
+    return { ended: false, steps: cap, log, stagnant };
   }
 
   const result = {
@@ -192,6 +221,7 @@ async function testGame(browser, dir) {
       const t = Date.now();
       const g = await playEpisode('solve', 1);
       result.golden = { ended: g.ended, ending: g.ending || null, steps: g.steps, ms: Date.now() - t };
+      if (g.ended && g.ending === 'fail') addIssue('critical', '攻略ルートが失敗で終わる', 'QA.solve() に従っても最後のステージをクリアできない', 'solve');
       if (g.ended) await page.waitForTimeout(400), await page.screenshot({ path: path.join(outDir, 'ending-golden.png') });
 
       // B) セーブ/ロード: 途中で再読込して状態が保持されるか

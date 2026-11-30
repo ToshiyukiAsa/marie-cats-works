@@ -17,7 +17,7 @@
 ## 使い方
 ```
 npm i -D playwright@1.63.0 && npx playwright install chromium   # 初回のみ
-node tools/qa/playtest.mjs games/<作品>     # 1作品
+node tools/qa/playtest.mjs games/<作品>     # 1作品（英語UIは --locale en-US）
 node tools/qa/playtest.mjs --all games      # games/ 以下の全作品
 node tools/qa/selftest.mjs                  # ハーネス自体の自己テスト
 ```
