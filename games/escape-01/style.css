@@ -28,6 +28,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sub { margin: 0 0 24px; color: var(--muted); font-size: 17px; }
 .menu { display: flex; flex-direction: column; gap: 10px; width: 260px; }
 .note { color: var(--muted); font-size: 14px; margin: 20px 0 0; }
+.langs { display: flex; gap: 4px; margin-top: 18px; padding: 4px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); border-radius: 12px; width: max-content; }
+.lang { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+.lang:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+.lang.on { background: var(--panel-2); color: var(--accent-2); }
+.lang:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 1px; }
+:lang(zh-Hans) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif; }
+:lang(ko) { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Source Han Sans K", system-ui, sans-serif; }
 
 /* Intro / ending */
 .intro-card, .end-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 760px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 36px 44px; }

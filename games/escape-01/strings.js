@@ -1,4 +1,4 @@
-/* Text in Japanese and English. */
+/* Text in Japanese and English (Chinese and Korean: strings-zh-ko.js). */
 window.STRINGS = {
   ja: {
     title: 'マリーと時計職人の家', subtitle: '短編脱出ゲーム', newGame: 'はじめから', cont: 'つづきから', langBtn: 'English',

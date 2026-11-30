@@ -14,7 +14,8 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } }
   };
 
-  const prefs = Object.assign({ lang: (navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en', sound: true }, store.get(PREF_KEY) || {});
+  const detectLang = () => { const l = (navigator.language || 'ja').toLowerCase(); return l.startsWith('ja') ? 'ja' : l.startsWith('zh') ? 'zh' : l.startsWith('ko') ? 'ko' : 'en'; };
+  const prefs = Object.assign({ lang: detectLang(), sound: true }, store.get(PREF_KEY) || {});
   if (!window.STRINGS[prefs.lang]) prefs.lang = 'ja';
   let S = null;            // game state
   let sessionStart = 0;
@@ -63,10 +64,10 @@
   function renderTitle() {
     const t = T();
     $('#tTitle').textContent = t.title; $('#tSub').textContent = t.subtitle; $('#tNote').textContent = t.pcNote;
-    $('#btnNew').textContent = t.newGame; $('#btnCont').textContent = t.cont; $('#btnLang').textContent = t.langBtn;
+    $('#btnNew').textContent = t.newGame; $('#btnCont').textContent = t.cont; $('#langs').innerHTML = window.LANGS.map(([code, name]) => `<button class="lang${code === prefs.lang ? ' on' : ''}" data-lang="${code}" lang="${code === 'zh' ? 'zh-Hans' : code}" aria-pressed="${code === prefs.lang}">${name}</button>`).join('');
     $('#btnCont').hidden = !validSave(store.get(SAVE_KEY));
     $('#titleArt').innerHTML = `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">${ART.study({}).replace(/ class="hs" data-hs="[^"]*"/g, '').replace(/id="(wp|lamp)"/g, 'id="$1T"').replace(/url\(#(wp|lamp)\)/g, 'url(#$1T)')}${ART.cat(640, 640, 1.5)}</svg>`;
-    document.documentElement.lang = prefs.lang;
+    document.documentElement.lang = prefs.lang === 'zh' ? 'zh-Hans' : prefs.lang;
     document.title = t.title;
     show('title');
   }
@@ -364,7 +365,7 @@
   function init() {
     $('#btnNew').addEventListener('click', () => { sfx.click(); startNew(); });
     $('#btnCont').addEventListener('click', () => { sfx.click(); continueGame(); });
-    $('#btnLang').addEventListener('click', () => { prefs.lang = prefs.lang === 'ja' ? 'en' : 'ja'; store.set(PREF_KEY, prefs); renderTitle(); });
+    $('#langs').addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (!b) return; prefs.lang = b.dataset.lang; store.set(PREF_KEY, prefs); sfx.click(); renderTitle(); });
     $('#btnStart').addEventListener('click', () => { sfx.click(); beginPlay(); });
     $('#btnAgain').addEventListener('click', () => { S = null; renderTitle(); });
     $('#btnHome').addEventListener('click', () => { if (S) { save(); S.elapsed = elapsedNow(); sessionStart = 0; } closeView(); $('#hint').classList.remove('on'); renderTitle(); });

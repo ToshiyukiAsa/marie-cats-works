@@ -6,6 +6,32 @@ const assert = require('assert');
 const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
 const shotDir = process.argv[2];
 
+// Every language must have exactly the same text keys and list lengths as Japanese.
+async function checkStrings() {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto(URL);
+  const problems = await page.evaluate(() => {
+    const out = [];
+    const walk = (a, b, p) => {
+      if (Array.isArray(a)) { if (!Array.isArray(b) || a.length !== b.length) out.push(p + ' length'); else a.forEach((x, i) => walk(x, b[i], p + '[' + i + ']')); return; }
+      if (a && typeof a === 'object') { for (const k of Object.keys(a)) { if (!(k in (b || {}))) out.push(p + '.' + k + ' missing'); else walk(a[k], b[k], p + '.' + k); } return; }
+      if (typeof b !== 'string' || !b.trim()) out.push(p + ' empty');
+    };
+    for (const l of ['en', 'zh', 'ko']) walk(window.STRINGS.ja, window.STRINGS[l], l);
+    return out;
+  });
+  // Language buttons switch the title text.
+  await page.click('.lang[data-lang="ko"]');
+  const koTitle = await page.textContent('#tTitle');
+  await page.click('.lang[data-lang="zh"]');
+  const zhTitle = await page.textContent('#tTitle');
+  await browser.close();
+  assert.deepStrictEqual(problems, [], 'string mismatch: ' + problems.join(', '));
+  assert.strictEqual(koTitle, '마리와 시계공의 집'); assert.strictEqual(zhTitle, '玛丽与钟表匠之家');
+  console.log('strings: 4 languages match');
+}
+
 async function run(lang) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -103,6 +129,7 @@ async function run(lang) {
 }
 
 (async () => {
-  for (const lang of ['ja', 'en']) await run(lang);
+  await checkStrings();
+  for (const lang of ['ja', 'en', 'zh', 'ko']) await run(lang);
   console.log('ALL PASSED');
 })().catch(e => { console.error('FAILED:', e.message); process.exit(1); });
