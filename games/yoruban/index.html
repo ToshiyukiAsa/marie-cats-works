@@ -108,7 +108,7 @@ input[type=range]{accent-color:var(--acc)}
 
   <div class="scr show" id="sTitle">
     <h1>夜番</h1>
-    <div class="sub">YORUBAN — <span data-t="subtitle"></span></div>
+    <div class="sub">YORUBAN — <span data-t="subtitle"></span><span id="demoTag"></span></div>
     <div class="row">
       <button class="btn big" id="newBtn" data-t="new"></button>
       <button class="btn big" id="contBtn" data-t="cont"></button>
@@ -194,9 +194,10 @@ input[type=range]{accent-color:var(--acc)}
 
 <script>
 "use strict";
+const DEMO=false; // demo build: nights 1-2 only (set by the packaging step)
 /* ================= text (ja / en / zh / ko) ================= */
 const TXT={
-ja:{hardTag:"（本来）",dEasyD:"やさしい：まず物語を最後まで見たい人向け",dNormalD:"ふつう：はじめて遊ぶ人におすすめ",dHardD:"本来：異変探しに慣れた人向け。気配が早くたまる",difficulty:"難易度",dEasy:"やさしい",dNormal:"ふつう",dHard:"本来",lowerAsk:"同じ夜で2回続けて連れていかれました。難易度を1段階下げますか？",lowerYes:"下げる",lowerDone:"難易度を下げた",overLeft:"未報告の異変",subtitle:"灰野ビル 夜間警備記録",new:"はじめから",cont:"ステージ選択",how:"遊び方",options:"設定",back:"もどる",headphones:"ヘッドホン推奨 ／ 約30分",
+ja:{demoLock:"製品版で遊べます",demoEnd:"体験版はここまで",demoText:"体験版はここまでです。遊んでくれてありがとう。\n製品版では、真っ暗な地下、停電する3F、屋上と警備室の3夜と、2つの結末が待っています。",hardTag:"（本来）",dEasyD:"やさしい：まず物語を最後まで見たい人向け",dNormalD:"ふつう：はじめて遊ぶ人におすすめ",dHardD:"本来：異変探しに慣れた人向け。気配が早くたまる",difficulty:"難易度",dEasy:"やさしい",dNormal:"ふつう",dHard:"本来",lowerAsk:"同じ夜で2回続けて連れていかれました。難易度を1段階下げますか？",lowerYes:"下げる",lowerDone:"難易度を下げた",overLeft:"未報告の異変",subtitle:"灰野ビル 夜間警備記録",new:"はじめから",cont:"ステージ選択",how:"遊び方",options:"設定",back:"もどる",headphones:"ヘッドホン推奨 ／ 約30分",
 hPatrolT:"見回る",hPatrol:"夜ごとに別のフロアを担当。下のタブか ← → で部屋を移動します。",
 hPhotoT:"見比べる",hPhoto:"「記録写真」ボタンか Space 長押しで、その部屋の正常な姿が見られます。",
 hReportT:"報告する",hReport:"違う所をクリックし、異変の種類（出現・消失・変色・変形・移動）を選びます。消えた物は、元の場所をクリック。",
@@ -227,7 +228,7 @@ memos:["前任者のメモ：\n\nようこそ灰野ビルへ。仕事は簡単�
 endGoodT:"夜明け",endGood:"6:00。最後の異変が消えた。\n\n受付の記録写真に、見覚えのない人影が写っていた。\nけれど今は、その人影が小さく手を振って、\n朝の光の中に薄れていくのが見えた。\n\n「ありがとう。やっと帰れる。」\n\n— 灰野ビル 夜間警備記録 了 —",
 endNormT:"引き継ぎ",endNorm:"6:00。どうにか朝を迎えた。\n\n帰り際、受付の記録写真を見た。\n警備室の椅子に、誰かが座っている。\n\nよく見ると、それは自分だった。\n\n— 灰野ビル 夜間警備記録 了 —",
 endHint:"別の結末まで：各夜の最高記録で、誤報と見逃しの合計をあと{n}減らす（夜を選んで再挑戦できます）"},
-en:{hardTag:" (Original)",dEasyD:"Easy: for seeing the story through to the end",dNormalD:"Normal: recommended for your first run",dHardD:"Original: for seasoned anomaly hunters. Presence builds faster",difficulty:"Difficulty",dEasy:"Easy",dNormal:"Normal",dHard:"Original",lowerAsk:"You were taken twice in a row on this night. Lower the difficulty one step?",lowerYes:"Lower it",lowerDone:"Difficulty lowered",overLeft:"Unreported anomalies",subtitle:"Haino Building Night Watch Log",new:"New Game",cont:"Select Night",how:"How to Play",options:"Options",back:"Back",headphones:"Headphones recommended / about 30 min",
+en:{demoLock:"In the full game",demoEnd:"End of demo",demoText:"That's the end of the demo. Thanks for playing.\nThe full game adds three more nights: the pitch-dark basement, the 3F blackouts, the rooftop and guard room, and two endings.",hardTag:" (Original)",dEasyD:"Easy: for seeing the story through to the end",dNormalD:"Normal: recommended for your first run",dHardD:"Original: for seasoned anomaly hunters. Presence builds faster",difficulty:"Difficulty",dEasy:"Easy",dNormal:"Normal",dHard:"Original",lowerAsk:"You were taken twice in a row on this night. Lower the difficulty one step?",lowerYes:"Lower it",lowerDone:"Difficulty lowered",overLeft:"Unreported anomalies",subtitle:"Haino Building Night Watch Log",new:"New Game",cont:"Select Night",how:"How to Play",options:"Options",back:"Back",headphones:"Headphones recommended / about 30 min",
 hPatrolT:"Patrol",hPatrol:"Each night covers a different floor. Use the room tabs or ← → to move.",
 hPhotoT:"Compare",hPhoto:"Hold the Record Photo button or Space to see how the room should look.",
 hReportT:"Report",hReport:"Click what's different and choose the kind: Appeared, Missing, Color, or Shape / Moved. For missing things, click where they used to be.",
@@ -258,7 +259,7 @@ memos:["Note from your predecessor:\n\nWelcome to the Haino Building. The job is
 endGoodT:"Daybreak",endGood:"6:00. The last anomaly faded.\n\nIn the lobby's record photo stood a figure you didn't recognize.\nNow it waved, small, and faded into the morning light.\n\n\"Thank you. I can finally go home.\"\n\n— Haino Building Night Watch Log: End —",
 endNormT:"Handover",endNorm:"6:00. You made it to morning, somehow.\n\nOn your way out you checked the lobby's record photo.\nSomeone sits in the guard's chair.\n\nLook closer. It's you.\n\n— Haino Building Night Watch Log: End —",
 endHint:"Another ending: cut your best-run false reports and misses by {n} more in total (replay any night from Select Night)"},
-zh:{hardTag:"（原版）",dEasyD:"简单：想先看完故事的玩家",dNormalD:"普通：推荐第一次游玩",dHardD:"原版：适合熟悉找异常的玩家。气息累积更快",difficulty:"难度",dEasy:"简单",dNormal:"普通",dHard:"原版",lowerAsk:"你在同一夜连续两次被带走了。要把难度降低一级吗？",lowerYes:"降低",lowerDone:"已降低难度",overLeft:"未报告的异常",subtitle:"灰野大楼 夜间警卫记录",new:"新游戏",cont:"选择夜晚",how:"玩法说明",options:"设置",back:"返回",headphones:"建议佩戴耳机 ／ 约30分钟",
+zh:{demoLock:"完整版可玩",demoEnd:"试玩版到此结束",demoText:"试玩版到此结束，感谢游玩。\n完整版还有漆黑的地下、会停电的3F、屋顶与警卫室三个夜晚，以及两种结局。",hardTag:"（原版）",dEasyD:"简单：想先看完故事的玩家",dNormalD:"普通：推荐第一次游玩",dHardD:"原版：适合熟悉找异常的玩家。气息累积更快",difficulty:"难度",dEasy:"简单",dNormal:"普通",dHard:"原版",lowerAsk:"你在同一夜连续两次被带走了。要把难度降低一级吗？",lowerYes:"降低",lowerDone:"已降低难度",overLeft:"未报告的异常",subtitle:"灰野大楼 夜间警卫记录",new:"新游戏",cont:"选择夜晚",how:"玩法说明",options:"设置",back:"返回",headphones:"建议佩戴耳机 ／ 约30分钟",
 hPatrolT:"巡视",hPatrol:"每晚负责不同的楼层。用下方的房间标签或 ← → 移动。",
 hPhotoT:"对比",hPhoto:"长按「记录照片」按钮或 Space，可以看到房间正常的样子。",
 hReportT:"报告",hReport:"点击不同之处，并选择异常种类（出现・消失・变色・变形・移动）。消失的东西请点击它原来的位置。",
@@ -289,7 +290,7 @@ memos:["前任的留言：\n\n欢迎来到灰野大楼。工作很简单。\n巡
 endGoodT:"黎明",endGood:"6:00。最后的异常消失了。\n\n前台的记录照片里，有一个陌生的人影。\n但现在，那个人影轻轻挥了挥手，\n在晨光中渐渐消散。\n\n「谢谢你。我终于可以回家了。」\n\n— 灰野大楼 夜间警卫记录 完 —",
 endNormT:"交接",endNorm:"6:00。总算迎来了早晨。\n\n离开时，你看了一眼前台的记录照片。\n警卫室的椅子上坐着一个人。\n\n仔细一看，那是你自己。\n\n— 灰野大楼 夜间警卫记录 完 —",
 endHint:"另一个结局：按各夜最佳记录，误报与漏报合计再减少{n}个（可在选择夜晚中重玩）"},
-ko:{hardTag:" (원래)",dEasyD:"쉬움: 먼저 이야기를 끝까지 보고 싶은 분",dNormalD:"보통: 처음 플레이하는 분께 추천",dHardD:"원래: 이상 현상 찾기에 익숙한 분. 기척이 빨리 쌓임",difficulty:"난이도",dEasy:"쉬움",dNormal:"보통",dHard:"원래",lowerAsk:"같은 밤에 두 번 연속 끌려갔습니다. 난이도를 한 단계 낮출까요?",lowerYes:"낮추기",lowerDone:"난이도를 낮췄다",overLeft:"보고하지 않은 이상 현상",subtitle:"하이노 빌딩 야간 경비 기록",new:"새 게임",cont:"밤 선택",how:"플레이 방법",options:"설정",back:"돌아가기",headphones:"헤드폰 권장 ／ 약 30분",
+ko:{demoLock:"정식판에서 플레이",demoEnd:"체험판은 여기까지",demoText:"체험판은 여기까지입니다. 플레이해 주셔서 감사합니다.\n정식판에서는 칠흑 같은 지하, 정전되는 3F, 옥상과 경비실의 세 밤과 두 가지 결말이 기다립니다.",hardTag:" (원래)",dEasyD:"쉬움: 먼저 이야기를 끝까지 보고 싶은 분",dNormalD:"보통: 처음 플레이하는 분께 추천",dHardD:"원래: 이상 현상 찾기에 익숙한 분. 기척이 빨리 쌓임",difficulty:"난이도",dEasy:"쉬움",dNormal:"보통",dHard:"원래",lowerAsk:"같은 밤에 두 번 연속 끌려갔습니다. 난이도를 한 단계 낮출까요?",lowerYes:"낮추기",lowerDone:"난이도를 낮췄다",overLeft:"보고하지 않은 이상 현상",subtitle:"하이노 빌딩 야간 경비 기록",new:"새 게임",cont:"밤 선택",how:"플레이 방법",options:"설정",back:"돌아가기",headphones:"헤드폰 권장 ／ 약 30분",
 hPatrolT:"순찰",hPatrol:"밤마다 다른 층을 맡습니다. 아래 방 탭이나 ← →로 이동합니다.",
 hPhotoT:"비교",hPhoto:"「기록 사진」 버튼이나 Space를 길게 누르면 방의 정상적인 모습을 볼 수 있습니다.",
 hReportT:"보고",hReport:"다른 곳을 클릭하고 이상 현상의 종류(출현・소실・변색・변형・이동)를 고릅니다. 사라진 물건은 원래 있던 자리를 클릭.",
@@ -745,6 +746,7 @@ function clearNight(){
  $("clearTitle").textContent=t("clear",n);$("clearRank").textContent=rank+(hard?"★":"");
  $("clearStats").innerHTML=`<span>${t("score")}</span><b>${Math.max(0,S.score)}</b><span>${t("found")}</span><b>${S.found}</b><span>${t("wrong")}</span><b>${S.wrong}</b><span>${t("left")}</span><b>${left}</b><span>${t("peak")}</span><b>${Math.round(S.peak)}%</b>`;
  const b=$("nextNightBtn");b.textContent=n<5?t("nextN",n+1):t("toEnd");b.onclick=()=>n<5?brief(n+1):ending();
+ if(DEMO&&n>=2){b.textContent=t("demoEnd");b.onclick=()=>{endMode=null;$("endTitle").textContent=t("demoEnd");$("endText").textContent=t("demoText");$("endHint").textContent="";S=null;ST=null;show("sEnd")}}
  $("clearRetry").onclick=()=>brief(n);
  SFX.ok();show("sClear");
 }
@@ -806,8 +808,8 @@ function applyLang(){
 }
 function stageSelect(){
  const L=$("stageList");L.innerHTML="";
- for(let n=1;n<=5;n++){const b=document.createElement("button");b.className="btn stage";const lock=n>progress.unlocked;b.disabled=lock;
-  b.innerHTML=`<span class="n">${t("night",n)}</span><span class="f">${lock?t("locked"):t("stages")[n-1]}</span><span class="m">${STAGES[n].mech.map(m=>`<img alt="" src="${iconURL(m==="dark"?"flash":m==="blackout"?"bolt":"phone")}">`).join("")}</span><span class="r">${progress.best[n]||"—"}${progress.hard&&progress.hard[n]?"★":""}</span>`;
+ for(let n=1;n<=5;n++){const b=document.createElement("button");b.className="btn stage";const demoLock=DEMO&&n>2,lock=n>progress.unlocked||demoLock;b.disabled=lock;
+  b.innerHTML=`<span class="n">${t("night",n)}</span><span class="f">${demoLock?t("demoLock"):lock?t("locked"):t("stages")[n-1]}</span><span class="m">${STAGES[n].mech.map(m=>`<img alt="" src="${iconURL(m==="dark"?"flash":m==="blackout"?"bolt":"phone")}">`).join("")}</span><span class="r">${progress.best[n]||"—"}${progress.hard&&progress.hard[n]?"★":""}</span>`;
   b.onclick=()=>brief(n);L.appendChild(b)}
  show("sStage");
 }
@@ -859,6 +861,7 @@ $("diff").value=String(cfg.diff);$("diff").onchange=e=>setDiff(+e.target.value);
 $("scare").checked=cfg.scare;$("scare").onchange=e=>{cfg.scare=e.target.checked;store.set("scare",cfg.scare)};
 $("lang").value=cfg.lang;$("lang").onchange=e=>{cfg.lang=e.target.value;store.set("lang",cfg.lang);applyLang()};
 applyLang();
+if(DEMO)$("demoTag").textContent=" — DEMO";
 let last=performance.now();
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;step(dt);render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
