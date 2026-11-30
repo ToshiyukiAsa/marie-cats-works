@@ -9,7 +9,7 @@
 | Classification | Games |
 | Kind of project | HTML |
 | Release status | Released |
-| Pricing | No payments（または Donate）※HTML5版は寄付のみ受け付ける仕様（itch.io公式ドキュメント） |
+| Pricing | Donate（無料で遊べて寄付も受け付ける。評価担当の推奨: 最低$0の任意額。$2.99の固定価格は非推奨）※HTML5版は寄付のみ受け付ける仕様（itch.io公式ドキュメント） |
 | Uploads | `marie-clockmaker-web-v1.3.zip` をアップロードし「This file will be played in the browser」にチェック |
 | Embed options | Embed in page／Viewport 1280 × 720／Fullscreen button: ON／Mobile friendly: OFF（PC向け） |
 | Genre | Puzzle |
