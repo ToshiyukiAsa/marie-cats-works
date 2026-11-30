@@ -101,15 +101,22 @@ async function run(lang) {
   for (let i = 0; i < 4; i++) for (let c = 0; c < clicks[i]; c++) await page.click(`.symslot[data-i="${i}"]`);
   await shot('09-symbols');
   await page.click('#symOk'); assert.ok((await st()).f.cupboardOpen, 'cupboard open');
-  await hs('cupboard'); assert.ok((await st()).inv.includes('screwdriver'));
-  // 8. vent
-  await use('screwdriver', 'vent'); assert.ok((await st()).f.ventOpen); await shot('10-vent'); await close();
-  // 9. magnet + toy
-  await hs('magnet'); await item('magnet'); await item('toy');
-  assert.ok((await st()).inv.includes('magnetStick'));
+  await hs('cupboard'); assert.ok((await st()).inv.includes('magnet'), 'magnet from cupboard');
+  await hs('vent'); // flavour only now
   await page.click('#navR');
   assert.strictEqual((await st()).room, 'hall');
   await shot('11-hall');
+  // 8. shoe cabinet dial lock, deduced from the candles in the photo
+  await hs('photo'); await shot('10-photo'); await close();
+  await hs('shoes'); await page.click('#dialOk'); assert.ok(!(await st()).f.shoesOpen, 'wrong dial must not open');
+  const dials = [2, 5, 1];
+  for (let i = 0; i < 3; i++) for (let c = 0; c < dials[i]; c++) await page.click(`.dial[data-d="${i}"]`);
+  await shot('10b-dial');
+  await page.click('#dialOk'); assert.ok((await st()).f.shoesOpen, 'shoe cabinet open');
+  await shot('10c-note'); await close();
+  // 9. magnet + toy
+  await item('magnet'); await item('toy');
+  assert.ok((await st()).inv.includes('magnetStick'));
   await hs('umbrella'); // magnetStick still selected
   assert.ok((await st()).inv.includes('hallKey'));
   // 11 before 10: right code without key must not finish

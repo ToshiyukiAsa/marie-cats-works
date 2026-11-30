@@ -1,12 +1,14 @@
 /* Marie and the Clockmaker's House — game logic. */
 (function () {
   'use strict';
-  const SAVE_KEY = 'mcw-escape01-save-v1';
+  const SAVE_KEY = 'mcw-escape01-save-v2';
   const PREF_KEY = 'mcw-escape01-prefs-v1';
   const DRAWER_CODE = '3816';
   const DOOR_CODE = '1025';
   const SYMBOLS = ['paw', 'moon', 'fish', 'star'];
   const SYMBOL_ANSWER = [1, 2, 0, 3]; // moon, fish, paw, star
+  const DIAL_COLORS = ['#c0473c', '#3d6fb6', '#e0b33c'];
+  const DIAL_ANSWER = [2, 5, 1]; // candles in the photo: red 2, blue 5, yellow 1
 
   const store = {
     get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
@@ -83,13 +85,13 @@
   }
 
   /* ---------- State ---------- */
-  function fresh() { return { v: 1, room: 'study', inv: [], f: {}, sel: null, hints: 0, hintSeen: {}, elapsed: 0, sym: [0, 0, 0, 0] }; }
+  function fresh() { return { v: 2, dial: [0, 0, 0], room: 'study', inv: [], f: {}, sel: null, hints: 0, hintSeen: {}, elapsed: 0, sym: [0, 0, 0, 0] }; }
   function save() { if (S && !S.f.done) store.set(SAVE_KEY, Object.assign({}, S, { elapsed: elapsedNow() })); }
   function elapsedNow() { return S.elapsed + (sessionStart ? Date.now() - sessionStart : 0); }
   function has(id) { return S.inv.includes(id); }
   function add(...ids) { ids.forEach(id => { if (!has(id)) S.inv.push(id); }); }
   function remove(id) { S.inv = S.inv.filter(x => x !== id); if (S.sel === id) S.sel = null; }
-  function validSave(d) { return d && d.v === 1 && Array.isArray(d.inv) && d.f && ['study', 'kitchen', 'hall'].includes(d.room); }
+  function validSave(d) { return d && d.v === 2 && Array.isArray(d.inv) && d.f && ['study', 'kitchen', 'hall'].includes(d.room); }
 
   /* ---------- Screens ---------- */
   function show(id) { document.querySelectorAll('.screen').forEach(el => el.classList.toggle('on', el.id === id)); }
@@ -210,24 +212,19 @@
         else say(m('marieHigh'));
         break;
       case 'marieF': sfx.meow(); say(t.m.marieF[marieLine++ % t.m.marieF.length]); break;
-      case 'magnet': f.gotMagnet = true; add('magnet'); sfx.get(); say(m('gotMagnet'), 'get'); break;
       case 'fridge': openView('fridgeNote'); break;
       case 'cupboard':
         if (!f.cupboardOpen) openView('symbolLock');
-        else if (!f.gotDriver) { f.gotDriver = true; add('screwdriver'); sfx.get(); say(m('gotDriver'), 'get'); }
+        else if (!f.gotMagnet) { f.gotMagnet = true; add('magnet'); sfx.get(); say(m('gotMagnet'), 'get'); }
         else say(m('cupboardEmpty'));
         break;
-      case 'vent':
-        if (f.ventOpen) openView('vent');
-        else if (use('screwdriver')) { f.ventOpen = true; remove('screwdriver'); sfx.ok(); renderGame(); save(); openView('vent'); say(m('ventOpened'), 'get'); return; }
-        else say(m('ventScrews'));
-        break;
+      case 'vent': say(m('ventScrews')); break;
       case 'stove': say(m('stove')); break;
       case 'table': say(m('table')); break;
       case 'toHall': go('hall'); return;
       // hall
       case 'coat': say(m('coat')); break;
-      case 'shoes': say(m('shoes')); break;
+      case 'shoes': if (f.shoesOpen) openView('vent'); else { openView('dialLock'); say(m('shoes')); } break;
       case 'photo': openView('photo'); break;
       case 'umbrella':
         if (f.gotHallKey) say(m('umbrellaEmpty'));
@@ -250,7 +247,7 @@
 
   // An item was selected but the click did not use it.
   function wasNoUse(hs, sel) {
-    const uses = { flashOn: ['armchair'], flashlight: ['armchair'], smallKey: ['cabinet'], kitchenKey: ['doorK'], toy: ['marie'], magnetStick: ['marie', 'umbrella'], magnet: ['umbrella'], screwdriver: ['vent'], hallKey: ['door'] };
+    const uses = { flashOn: ['armchair'], flashlight: ['armchair'], smallKey: ['cabinet'], kitchenKey: ['doorK'], toy: ['marie'], magnetStick: ['marie', 'umbrella'], magnet: ['umbrella'], hallKey: ['door'] };
     return !(uses[sel] || []).includes(hs);
   }
 
@@ -291,6 +288,7 @@
       case 'drawerPad': title = v.drawerPad; body = keypadHTML(); break;
       case 'doorPad': title = v.doorPad; body = keypadHTML(); break;
       case 'symbolLock': title = v.symbolLock; body = symbolHTML(); break;
+      case 'dialLock': title = v.dialLock; body = dialHTML(); break;
     }
     $('#viewTitle').textContent = title;
     $('#viewBody').innerHTML = body;
@@ -299,6 +297,7 @@
     $('#view').classList.add('on');
     if (name === 'drawerPad' || name === 'doorPad') bindKeypad(name);
     if (name === 'symbolLock') bindSymbols();
+    if (name === 'dialLock') bindDials();
   }
   function closeView() { $('#view').classList.remove('on'); $('#view').dataset.name = ''; }
 
@@ -348,10 +347,25 @@
     });
   }
 
+  function dialHTML() {
+    const t = T();
+    return `<div class="symlock dial-lock">${S.dial.map((v, i) => `<button class="symslot dial" data-d="${i}" style="background:${DIAL_COLORS[i]}" aria-label="${i + 1}">${v}</button>`).join('')}</div>
+      <button class="key ok sym-ok" id="dialOk">${esc(t.ok)}</button>`;
+  }
+  function bindDials() {
+    $('#viewBody').querySelectorAll('.dial').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.d; S.dial[i] = (S.dial[i] + 1) % 10; b.textContent = S.dial[i]; sfx.click(); save();
+    }));
+    $('#dialOk').addEventListener('click', () => {
+      if (S.dial.every((v, i) => v === DIAL_ANSWER[i])) { S.f.shoesOpen = true; sfx.ok(); renderGame(); save(); openView('vent'); say(m('shoesOpened'), 'get'); }
+      else { sfx.ng(); say(m('shoesWrong')); }
+    });
+  }
+
   /* ---------- Hints ---------- */
   function hintStep() {
     const f = S.f;
-    const steps = [!f.drawerOpen, !f.cabinetOpen, !has('flashOn') && !f.gotKitchenKey, !f.gotKitchenKey, !f.kitchenOpen, !f.marieDown, !f.cupboardOpen, !f.ventOpen, !f.gotHallKey, !f.doorKey, !f.codeOk];
+    const steps = [!f.drawerOpen, !f.cabinetOpen, !has('flashOn') && !f.gotKitchenKey, !f.gotKitchenKey, !f.kitchenOpen, !f.marieDown, !f.cupboardOpen, !f.shoesOpen, !f.gotHallKey, !f.doorKey, !f.codeOk];
     const i = steps.indexOf(true);
     return i < 0 ? steps.length - 1 : i;
   }

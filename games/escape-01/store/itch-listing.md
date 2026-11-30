@@ -1,4 +1,4 @@
-# itch.io 掲載用データ：マリーと時計職人の家（v1.1）
+# itch.io 掲載用データ：マリーと時計職人の家（v1.2）
 
 ## 1. 設定画面に入れる値（トシくん用メモ）
 | 項目 | 入れる値 |
@@ -10,7 +10,7 @@
 | Kind of project | HTML |
 | Release status | Released |
 | Pricing | No payments（または Donate）※HTML5版は寄付のみ受け付ける仕様（itch.io公式ドキュメント） |
-| Uploads | `marie-clockmaker-web-v1.1.zip` をアップロードし「This file will be played in the browser」にチェック |
+| Uploads | `marie-clockmaker-web-v1.2.zip` をアップロードし「This file will be played in the browser」にチェック |
 | Embed options | Embed in page／Viewport 1280 × 720／Fullscreen button: ON／Mobile friendly: OFF（PC向け） |
 | Genre | Puzzle |
 | Tags | escape-room, point-and-click, cats, short, cozy, puzzle, 2d, singleplayer |

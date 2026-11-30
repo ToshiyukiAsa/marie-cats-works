@@ -125,10 +125,10 @@
     const cupboard = f.cupboardOpen
       ? `<rect x="370" y="110" width="270" height="150" fill="#2c2a24"/><path d="M370 110 L340 124 L340 270 L370 260Z" fill="#c7b38a"/><path d="M640 110 L670 124 L670 270 L640 260Z" fill="#c7b38a"/>
          <rect x="390" y="160" width="40" height="60" rx="6" fill="#d9e2ea" opacity=".8"/><rect x="560" y="150" width="50" height="70" rx="4" fill="#b85c38"/>
-         ${!f.gotDriver ? '<g><rect x="460" y="208" width="60" height="14" rx="5" fill="#e3b341"/><rect x="520" y="212" width="50" height="6" fill="#aab4bd"/></g>' : ''}`
+         ${!f.gotMagnet ? sym('fish', 500, 214, 40, '#d0453a') : ''}`
       : `<rect x="370" y="110" width="270" height="150" rx="6" fill="#e7d6b0" stroke="#b49a6a" stroke-width="5"/><line x1="505" y1="110" x2="505" y2="260" stroke="#b49a6a" stroke-width="4"/>
          <rect x="465" y="160" width="80" height="44" rx="6" fill="#2f3b52"/>${['paw', 'moon', 'fish', 'star'].map((s, i) => sym(s, 478 + i * 18, 182, 14, '#e3b341')).join('')}`;
-    const vent = f.ventOpen
+    const vent = false
       ? '<rect x="770" y="120" width="120" height="80" fill="#1a1a1a"/><rect x="800" y="140" width="50" height="34" fill="#f4ecd8" transform="rotate(4 825 157)"/><path d="M890 200 L930 230 L930 150 L890 120Z" fill="#b8bec4"/>'
       : `<rect x="770" y="120" width="120" height="80" rx="4" fill="#b8bec4" stroke="#8a9198" stroke-width="3"/>${[0, 1, 2, 3, 4].map(i => `<rect x="784" y="${132 + i * 12}" width="92" height="5" rx="2" fill="#6b7279"/>`).join('')}
          <circle cx="778" cy="128" r="3" fill="#6b7279"/><circle cx="882" cy="128" r="3" fill="#6b7279"/><circle cx="778" cy="192" r="3" fill="#6b7279"/><circle cx="882" cy="192" r="3" fill="#6b7279"/>`;
@@ -140,7 +140,6 @@
     <g class="hs" data-hs="fridge"><rect x="80" y="130" width="200" height="410" rx="14" fill="#e9edf0" stroke="#b8c0c6" stroke-width="4"/><line x1="80" y1="290" x2="280" y2="290" stroke="#b8c0c6" stroke-width="4"/>
       <rect x="250" y="170" width="10" height="80" rx="5" fill="#9aa3aa"/><rect x="250" y="320" width="10" height="110" rx="5" fill="#9aa3aa"/>
       <rect x="110" y="330" width="90" height="70" fill="#fff" transform="rotate(-4 155 365)"/><path d="M122 350 h60 M122 362 h50 M122 374 h56" stroke="#999" stroke-width="2" transform="rotate(-4 155 365)"/></g>
-    ${!f.gotMagnet ? `<g class="hs" data-hs="magnet">${sym('fish', 170, 220, 46, '#d0453a')}</g>` : ''}
     ${!f.marieDown ? `<g class="hs" data-hs="marie">${cat(180, 130, 0.9)}</g>` : ''}
     <g class="hs" data-hs="stove"><rect x="330" y="360" width="350" height="180" fill="#d6c7a8"/><rect x="320" y="350" width="370" height="18" rx="4" fill="#8f7a5a"/>
       <rect x="360" y="390" width="140" height="110" rx="6" fill="#3b3b3b"/><rect x="372" y="402" width="116" height="70" rx="4" fill="#5a4a3a"/>
@@ -149,7 +148,7 @@
       <rect x="540" y="320" width="90" height="34" rx="8" fill="#b4483c"/></g>
     <g class="hs" data-hs="cupboard">${cupboard}</g>
     <g class="hs" data-hs="vent">${vent}</g>
-    <g class="hs" data-hs="kclock">${clockFace(975, 105, 30, 8, 5)}<line x1="975" y1="112" x2="975" y2="80" stroke="#c0473c" stroke-width="1.6"><animateTransform attributeName="transform" type="rotate" from="0 975 105" to="360 975 105" dur="60s" repeatCount="indefinite"/></line></g>
+    <g class="hs" data-hs="kclock">${clockFace(975, 105, 30, 10, 14)}<line x1="975" y1="112" x2="975" y2="80" stroke="#c0473c" stroke-width="1.6"><animateTransform attributeName="transform" type="rotate" from="0 975 105" to="360 975 105" dur="60s" repeatCount="indefinite"/></line></g>
     <g class="hs" data-hs="table"><rect x="740" y="400" width="280" height="22" rx="6" fill="#a8743f"/><rect x="760" y="420" width="16" height="116" fill="#7c5430"/><rect x="984" y="420" width="16" height="116" fill="#7c5430"/>
       <ellipse cx="820" cy="396" rx="44" ry="10" fill="#f4f4f4"/>${sym('fish', 820, 390, 34, '#8fa3b5')}<rect x="910" y="352" width="40" height="46" rx="6" fill="#4a8fb1" opacity=".8"/></g>
     <g class="hs" data-hs="toHall"><rect x="1080" y="150" width="160" height="390" fill="#2b2a33"/><rect x="1070" y="140" width="180" height="14" fill="#4b5a52"/><rect x="1070" y="150" width="12" height="390" fill="#4b5a52"/><rect x="1238" y="150" width="12" height="390" fill="#4b5a52"/>
@@ -168,7 +167,7 @@
       <path d="M150 150 Q120 260 130 380 L190 380 Q196 260 176 150Z" fill="#3d5a6b"/><path d="M182 148 Q230 220 220 300 L186 300Z" fill="#b8863b"/></g>
     <g class="hs" data-hs="hclock"><rect x="398" y="112" width="64" height="178" rx="10" fill="#6e4426" stroke="#4b2e1a" stroke-width="3"/><rect x="408" y="186" width="44" height="94" rx="4" fill="#2b1b10"/>
       <g><line x1="430" y1="186" x2="430" y2="256" stroke="#c9a96e" stroke-width="3"/><circle cx="430" cy="260" r="9" fill="#e3b341"/><animateTransform attributeName="transform" type="rotate" values="-12 430 186;12 430 186;-12 430 186" dur="2s" repeatCount="indefinite"/></g>
-      ${clockFace(430, 150, 24, 4, 40)}</g>
+      ${clockFace(430, 150, 24, 10, 16)}</g>
     <g class="hs" data-hs="umbrella"><rect x="300" y="420" width="80" height="116" rx="8" fill="#4a6b5a"/><ellipse cx="340" cy="420" rx="40" ry="10" fill="#2a3b32"/>
       <line x1="320" y1="420" x2="306" y2="300" stroke="#2b2222" stroke-width="5"/><path d="M306 300 q-14 -4 -12 12" stroke="#2b2222" stroke-width="5" fill="none"/>
       <path d="M350 420 L370 330 L392 340 Z" fill="#c0473c"/><line x1="370" y1="330" x2="374" y2="314" stroke="#2b2222" stroke-width="4"/></g>
@@ -180,9 +179,10 @@
     <g class="hs" data-hs="keypad"><rect x="800" y="290" width="70" height="100" rx="8" fill="#2f3b52"/><rect x="810" y="300" width="50" height="16" rx="3" fill="${f.codeOk ? '#3f8a5a' : '#9ad1b8'}"/>
       ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${812 + c * 16}" y="${324 + r * 20}" width="12" height="14" rx="2" fill="#c8d0dc"/>`).join('')).join('')}</g>
     <g class="hs" data-hs="photo"><rect x="930" y="150" width="160" height="120" rx="4" fill="#c9a96e"/><rect x="942" y="162" width="136" height="96" fill="#e9dfc9"/>
-      <circle cx="990" cy="210" r="18" fill="#8d6e52"/><rect x="972" y="226" width="36" height="32" rx="8" fill="#5b6b7b"/>${cat(1040, 258, 0.42)}</g>
-    <g class="hs" data-hs="shoes"><rect x="920" y="420" width="260" height="116" rx="6" fill="#8f5d35"/><line x1="1050" y1="424" x2="1050" y2="532" stroke="#6e4426" stroke-width="3"/>
-      <circle cx="1036" cy="478" r="5" fill="#e3b341"/><circle cx="1064" cy="478" r="5" fill="#e3b341"/>
+      <circle cx="975" cy="205" r="16" fill="#d9b48f"/><rect x="958" y="222" width="34" height="36" rx="8" fill="#5b6b7b"/><rect x="996" y="238" width="32" height="18" rx="3" fill="#f2c4cf"/><rect x="1004" y="230" width="2" height="8" fill="#3d6fb6"/><rect x="1012" y="230" width="2" height="8" fill="#c0473c"/><rect x="1020" y="230" width="2" height="8" fill="#e0b33c"/>${cat(1056, 258, 0.38)}</g>
+    <g class="hs" data-hs="shoes">${f.shoesOpen
+      ? '<rect x="920" y="420" width="260" height="116" rx="6" fill="#2a1a10"/><path d="M920 420 L890 432 L890 548 L920 536Z M1180 420 L1210 432 L1210 548 L1180 536Z" fill="#8f5d35"/><rect x="960" y="500" width="50" height="28" rx="6" fill="#4a3a2e"/><rect x="1080" y="500" width="54" height="28" rx="6" fill="#6b2f2f"/>'
+      : '<rect x="920" y="420" width="260" height="116" rx="6" fill="#8f5d35"/><line x1="1050" y1="424" x2="1050" y2="532" stroke="#6e4426" stroke-width="3"/><rect x="1010" y="448" width="80" height="30" rx="6" fill="#4b2e1a"/><circle cx="1026" cy="463" r="9" fill="#c0473c"/><circle cx="1050" cy="463" r="9" fill="#3d6fb6"/><circle cx="1074" cy="463" r="9" fill="#e0b33c"/>'}
       <rect x="960" y="380" width="50" height="40" rx="6" fill="#6d7f67"/><path d="M985 380 q-20 -40 0 -60 q20 20 0 60" fill="#5c8a5c"/></g>`;
   }
 
@@ -227,10 +227,15 @@
   }
 
   function photoView(caption) {
+    const candles = ['#3d6fb6', '#c0473c', '#3d6fb6', '#e0b33c', '#3d6fb6', '#c0473c', '#3d6fb6', '#3d6fb6'];
+    const cs = candles.map((c, i) => `<rect x="${336 + i * 17}" y="236" width="9" height="34" rx="3" fill="${c}"/><path d="M${340 + i * 17} 222 q-6 8 0 13 q6 -5 0 -13z" fill="#ffcc4d"/>`).join('');
     return `<svg viewBox="0 0 800 460"><rect width="800" height="460" fill="#7a6a58"/><rect x="180" y="40" width="440" height="340" fill="#c9a96e"/>
-      <rect x="205" y="65" width="390" height="290" fill="#e9dfc9"/><circle cx="340" cy="190" r="50" fill="#8d6e52"/><circle cx="325" cy="180" r="5" fill="#2b2222"/><circle cx="355" cy="180" r="5" fill="#2b2222"/>
-      <path d="M322 208 q18 12 36 0" stroke="#2b2222" stroke-width="4" fill="none"/><rect x="290" y="240" width="100" height="115" rx="20" fill="#5b6b7b"/>
-      <circle cx="340" cy="140" r="38" fill="#cfcfcf" opacity=".6"/>${cat(480, 355, 1.25, 'happy')}
+      <rect x="205" y="65" width="390" height="290" fill="#e9dfc9"/><path d="M215 75 h60 v40 h-60z M525 80 l10 18 l10 -18z" fill="#e3c9a0"/>
+      <g transform="translate(-40 0)"><circle cx="290" cy="150" r="40" fill="#d9b48f"/><path d="M250 146 q40 -50 80 0 q-40 -22 -80 0z" fill="#8a8a8a"/><circle cx="277" cy="150" r="4" fill="#2b2222"/><circle cx="303" cy="150" r="4" fill="#2b2222"/>
+        <path d="M276 168 q14 10 28 0" stroke="#2b2222" stroke-width="3.5" fill="none"/><rect x="242" y="194" width="96" height="140" rx="24" fill="#5b6b7b"/></g>
+      <rect x="215" y="318" width="370" height="37" fill="#a8743f"/>
+      <rect x="320" y="270" width="160" height="52" rx="8" fill="#f2c4cf"/><rect x="320" y="270" width="160" height="14" rx="7" fill="#fff"/>${cs}
+      ${cat(540, 318, 0.95, 'happy')}
       <text x="400" y="420" text-anchor="middle" font-size="26" fill="#f4ecd8">${caption}</text></svg>`;
   }
 
@@ -245,7 +250,6 @@
     medal: '<path d="M22 4 L32 22 L42 4" stroke="#c0392b" stroke-width="7" fill="none"/><circle cx="32" cy="38" r="18" fill="#e3b341"/><circle cx="32" cy="38" r="13" fill="#f0c95a" stroke="#b8862a" stroke-width="2"/>',
     magnet: '<g transform="translate(0 0)"><ellipse cx="28" cy="32" rx="16" ry="11" fill="#d0453a"/><path d="M40 32 L56 20 L56 44Z" fill="#d0453a"/><circle cx="20" cy="30" r="2.5" fill="#fff"/></g>',
     magnetStick: '<line x1="6" y1="58" x2="40" y2="24" stroke="#d9c27a" stroke-width="5" stroke-linecap="round"/><ellipse cx="46" cy="18" rx="12" ry="8" fill="#d0453a" transform="rotate(-45 46 18)"/><circle cx="16" cy="48" r="6" fill="#f29cc1"/>',
-    screwdriver: '<rect x="6" y="26" width="26" height="12" rx="5" fill="#e3b341"/><rect x="32" y="29" width="22" height="6" fill="#aab4bd"/><path d="M54 29 L60 32 L54 35Z" fill="#8a9198"/>',
     hallKey: '<circle cx="16" cy="32" r="11" fill="none" stroke="#b8863b" stroke-width="6"/><circle cx="16" cy="32" r="3" fill="#b8863b"/><rect x="26" y="29" width="32" height="6" fill="#b8863b"/><rect x="48" y="35" width="5" height="10" fill="#b8863b"/><rect x="40" y="35" width="4" height="7" fill="#b8863b"/>'
   };
   function icon(id) { return `<svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[id] || ''}</svg>`; }

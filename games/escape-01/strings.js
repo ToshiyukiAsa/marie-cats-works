@@ -10,8 +10,8 @@ window.STRINGS = {
     items: {
       flashlight: ['懐中電灯', '電池が入っていない。'], flashOn: ['懐中電灯（点灯）', '明るく照らせる。'], battery: ['電池', '新品の電池。'],
       smallKey: ['小さな鍵', '金色の小さな鍵。'], kitchenKey: ['台所の鍵', '青い札がついた鍵。'], toy: ['猫じゃらし', 'ふわふわの羽がついている。'],
-      medal: ['首輪のメダル', 'マリーの首輪についていたメダル。記号が4つ、ばらばらに刻まれている。'], magnet: ['魚の磁石', '冷蔵庫に貼ってあった、強力な磁石。'],
-      magnetStick: ['磁石つき猫じゃらし', '先に磁石をつけた。細いところに届きそうだ。'], screwdriver: ['ドライバー', 'ネジ回し。'], hallKey: ['玄関の鍵', '古くて重い鉄の鍵。']
+      medal: ['首輪のメダル', 'マリーの首輪についていたメダル。記号が4つ、ばらばらに刻まれている。'], magnet: ['魚の磁石', '戸棚にしまってあった、強力な磁石。'],
+      magnetStick: ['磁石つき猫じゃらし', '先に磁石をつけた。細いところに届きそうだ。'], hallKey: ['玄関の鍵', '古くて重い鉄の鍵。']
     },
     m: {
       window: '外はすっかり夜だ。窓ははめ殺しで開かない。', shelf: '本棚。色のついた本が何冊か目立っている。', desk: '机の上に、メモと懐中電灯がある。',
@@ -22,11 +22,11 @@ window.STRINGS = {
       doorLocked: '台所への扉には鍵がかかっている。', doorOpened: '台所の鍵で扉が開いた。',
       marieHigh: 'マリーは冷蔵庫の上でくつろいでいる。呼んでも降りてこない。', marieDown: 'マリーが夢中でじゃれて、床に降りてきた！首輪から「首輪のメダル」が外れた。',
       marieF: ['マリーは足元でゴロゴロ言っている。', 'マリー「にゃあ」', 'マリーはついてくるつもりのようだ。'],
-      fridge: '冷蔵庫。マリーのごはんのメモが貼ってある。', gotMagnet: '冷蔵庫から「魚の磁石」を取った。',
-      cupboardOpened: '記号がそろい、戸棚が開いた！', gotDriver: '「ドライバー」を手に入れた。', cupboardEmpty: '戸棚にはお皿しかない。', cupboardWrong: '開かない。記号の並びが違うようだ。',
-      ventScrews: '通気口のふたは4本のネジで留められている。', ventOpened: 'ドライバーでネジを外した。中にメモが入っていた。',
+      fridge: '冷蔵庫。マリーのごはんのメモが貼ってある。', gotMagnet: '戸棚の中に「魚の磁石」があった。',
+      cupboardOpened: '記号がそろい、戸棚が開いた！', cupboardEmpty: '戸棚にはお皿しかない。', cupboardWrong: '開かない。記号の並びが違うようだ。',
+      ventScrews: '通気口。ネジでしっかり留められている。中は空っぽのようだ。',
       stove: 'コンロの上にスープ鍋。いい匂いがする。', table: 'テーブルの上に、魚の形のお皿。',
-      coat: 'トーマさんのコート。ポケットは空だ。', shoes: '靴箱。上に観葉植物が置いてある。',
+      coat: 'トーマさんのコート。ポケットは空だ。', shoes: '靴箱。赤・青・黄の3つのダイヤル錠がついている。', shoesOpened: 'カチッ。靴箱が開いた。中にメモが入っていた。', shoesWrong: '開かない。ダイヤルの数字が違うようだ。',
       umbrellaDeep: '傘立ての底で何かが光っている。手が届かない。', umbrellaShort: '磁石だけでは底まで届かない。何か長いものにつければ…', gotHallKey: '磁石に何かがくっついた。「玄関の鍵」を手に入れた！', umbrellaEmpty: '傘立てにはもう傘しかない。',
       doorLockedHall: '玄関の扉には鍵穴と、横にテンキーがある。', doorKeyUsed: '玄関の鍵を回した。カチャリ。あとはテンキーの番号だ。', doorNeedCode: '鍵は開いている。横のテンキーの番号が必要だ。',
       codeWrong: 'ブッ。番号が違うようだ。', codeOkNeedKey: 'ピッ。番号は合っている。でも鍵穴の鍵がまだかかっている。',
@@ -38,9 +38,9 @@ window.STRINGS = {
     v: {
       note: ['赤　→　青　→　黄　→　緑', '— 引き出しの番号 —'],
       vent: ['玄関の番号は', '書斎の時計が', '止まった時刻。'],
-      fridgeNote: ['マリーの一日', '夜ふかしして お月さまを見る', '朝ごはんは お魚', '昼は庭をお散歩（足あと ぺたぺた）', '夜は お星さまを見て眠る'],
-      photo: 'トーマさんとマリー',
-      drawerPad: '引き出しの番号', doorPad: '玄関のテンキー', symbolLock: '戸棚の記号錠'
+      fridgeNote: ['マリーの一日', '夜明け前に お月さまを見る', '朝ごはんは お魚', '昼は庭をお散歩（足あと ぺたぺた）', '夜は お星さまを見て眠る'],
+      photo: 'マリーの誕生日',
+      drawerPad: '引き出しの番号', doorPad: '玄関のテンキー', symbolLock: '戸棚の記号錠', dialLock: '靴箱のダイヤル錠'
     },
     hints: [
       ['書斎の机にあるメモを見てみよう。', 'メモの色の順番と、本棚の色つきの本の関係は？背表紙に数字が書いてある。', '引き出しの番号は 3816（赤3・青8・黄1・緑6）。'],
@@ -50,8 +50,8 @@ window.STRINGS = {
       ['手に入れた鍵の使い道は？', '書斎の扉は台所につながっている。', '「台所の鍵」を選んで、書斎の扉をクリックしよう。'],
       ['冷蔵庫の上のマリーを降ろしたい。', '猫が夢中になるおもちゃがあった。', '「猫じゃらし」を選んで、マリーをクリックしよう。'],
       ['戸棚には記号の錠がついている。', '冷蔵庫のメモに、マリーの一日の順番が書いてある。メダルの記号と見比べよう。', '戸棚の記号を「月・魚・肉球・星」の順にそろえよう。'],
-      ['台所の壁の通気口が気になる。', 'ネジを回す道具があった。', '「ドライバー」を選んで、通気口をクリックしよう。'],
-      ['玄関の傘立ての底に何かある。', '冷蔵庫の磁石と、長い猫じゃらしを組み合わせられそうだ。', '持ち物で「魚の磁石」と「猫じゃらし」を組み合わせ、傘立てに使おう。'],
+      ['玄関の靴箱に、赤・青・黄のダイヤル錠がついている。', '玄関の写真をよく見よう。ケーキのろうそくは、色ごとに何本ある？', 'ろうそくは赤2本・青5本・黄1本。ダイヤルを 2・5・1 にそろえよう。'],
+      ['玄関の傘立ての底に何かある。', '戸棚の磁石と、長い猫じゃらしを組み合わせられそうだ。', '持ち物で「魚の磁石」と「猫じゃらし」を組み合わせ、傘立てに使おう。'],
       ['玄関の扉には鍵穴がある。', '傘立てで見つけた鍵を使おう。', '「玄関の鍵」を選んで、玄関の扉をクリックしよう。'],
       ['通気口のメモに、番号のヒントがあった。', '書斎の壁の時計は止まっている。何時何分を指している？', 'テンキーに 1025（10時25分）を入れよう。']
     ],
@@ -68,8 +68,8 @@ window.STRINGS = {
     items: {
       flashlight: ['Flashlight', 'It has no battery.'], flashOn: ['Flashlight (on)', 'It shines brightly.'], battery: ['Battery', 'A brand-new battery.'],
       smallKey: ['Small key', 'A small golden key.'], kitchenKey: ['Kitchen key', 'A key with a blue tag.'], toy: ['Cat teaser', 'A wand with fluffy feathers.'],
-      medal: ['Collar medal', "The medal from Marie's collar. Four symbols are engraved on it in no particular order."], magnet: ['Fish magnet', 'A strong magnet from the fridge.'],
-      magnetStick: ['Magnet teaser', 'A teaser with a magnet on the tip. It can reach narrow places.'], screwdriver: ['Screwdriver', 'For turning screws.'], hallKey: ['Front door key', 'An old, heavy iron key.']
+      medal: ['Collar medal', "The medal from Marie's collar. Four symbols are engraved on it in no particular order."], magnet: ['Fish magnet', 'A strong magnet that was kept in the cupboard.'],
+      magnetStick: ['Magnet teaser', 'A teaser with a magnet on the tip. It can reach narrow places.'], hallKey: ['Front door key', 'An old, heavy iron key.']
     },
     m: {
       window: 'It is already night outside. The window does not open.', shelf: 'A bookshelf. A few colored books stand out.', desk: 'There is a note and a flashlight on the desk.',
@@ -80,11 +80,11 @@ window.STRINGS = {
       doorLocked: 'The door to the kitchen is locked.', doorOpened: 'The kitchen key opened the door.',
       marieHigh: 'Marie is relaxing on top of the fridge. She will not come down.', marieDown: 'Marie pounces on the teaser and jumps down! A "Collar medal" falls from her collar.',
       marieF: ['Marie purrs at your feet.', 'Marie: "Meow."', 'Marie seems ready to follow you.'],
-      fridge: "The fridge. A note about Marie's meals is stuck on it.", gotMagnet: 'You took the "Fish magnet" from the fridge.',
-      cupboardOpened: 'The symbols match and the cupboard opens!', gotDriver: 'You got a "Screwdriver".', cupboardEmpty: 'Only plates are left in the cupboard.', cupboardWrong: 'It will not open. The order of the symbols seems wrong.',
-      ventScrews: 'The vent cover is held by four screws.', ventOpened: 'You removed the screws. There is a note inside.',
+      fridge: "The fridge. A note about Marie's meals is stuck on it.", gotMagnet: 'There was a "Fish magnet" in the cupboard.',
+      cupboardOpened: 'The symbols match and the cupboard opens!', cupboardEmpty: 'Only plates are left in the cupboard.', cupboardWrong: 'It will not open. The order of the symbols seems wrong.',
+      ventScrews: 'A vent, screwed on tight. It looks empty inside.',
       stove: 'A pot of soup on the stove. It smells good.', table: 'A fish-shaped plate on the table.',
-      coat: "Toma's coat. The pockets are empty.", shoes: 'A shoe cabinet with a plant on top.',
+      coat: "Toma's coat. The pockets are empty.", shoes: 'A shoe cabinet with three dial locks: red, blue and yellow.', shoesOpened: 'Click. The shoe cabinet opened. There is a note inside.', shoesWrong: 'It will not open. The numbers seem wrong.',
       umbrellaDeep: 'Something shines at the bottom of the umbrella stand. You cannot reach it.', umbrellaShort: 'The magnet alone cannot reach the bottom. If you attached it to something long...', gotHallKey: 'Something sticks to the magnet. You got the "Front door key"!', umbrellaEmpty: 'Only umbrellas are left in the stand.',
       doorLockedHall: 'The front door has a keyhole and a keypad beside it.', doorKeyUsed: 'You turn the front door key. Click. Now the keypad code.', doorNeedCode: 'The lock is open. You need the code for the keypad.',
       codeWrong: 'Beep. Wrong code.', codeOkNeedKey: 'Beep. The code is right, but the keyhole is still locked.',
@@ -96,9 +96,9 @@ window.STRINGS = {
     v: {
       note: ['Red  →  Blue  →  Yellow  →  Green', '— the drawer code —'],
       vent: ['The front door code is', 'the time when the', 'study clock stopped.'],
-      fridgeNote: ["Marie's day", 'Stays up late to watch the moon', 'Fish for breakfast', 'A walk in the garden (paw prints!)', 'Falls asleep under the stars'],
-      photo: 'Toma and Marie',
-      drawerPad: 'Drawer code', doorPad: 'Front door keypad', symbolLock: 'Cupboard symbol lock'
+      fridgeNote: ["Marie's day", 'Watches the moon before dawn', 'Fish for breakfast', 'A walk in the garden (paw prints!)', 'Falls asleep under the stars'],
+      photo: "Marie's birthday",
+      drawerPad: 'Drawer code', doorPad: 'Front door keypad', symbolLock: 'Cupboard symbol lock', dialLock: 'Shoe cabinet dial lock'
     },
     hints: [
       ['Look at the note on the study desk.', 'How do the colors on the note relate to the colored books? Their spines have numbers.', 'The drawer code is 3816 (red 3, blue 8, yellow 1, green 6).'],
@@ -108,8 +108,8 @@ window.STRINGS = {
       ['What does the new key open?', 'The study door leads to the kitchen.', 'Select the "Kitchen key" and click the study door.'],
       ['You want Marie to come down from the fridge.', 'You have a toy that cats love.', 'Select the "Cat teaser" and click Marie.'],
       ['The cupboard has a symbol lock.', "The note on the fridge describes Marie's day in order. Compare it with the medal's symbols.", 'Set the cupboard symbols to moon, fish, paw, star.'],
-      ['The vent on the kitchen wall looks interesting.', 'You have a tool for screws.', 'Select the "Screwdriver" and click the vent.'],
-      ['Something is at the bottom of the umbrella stand.', 'The fridge magnet and the long teaser could work together.', 'Combine the "Fish magnet" and the "Cat teaser", then use it on the umbrella stand.'],
+      ['The shoe cabinet in the entrance has red, blue and yellow dial locks.', 'Look closely at the photo in the entrance. How many candles of each color are on the cake?', 'There are 2 red, 5 blue and 1 yellow candles. Set the dials to 2, 5, 1.'],
+      ['Something is at the bottom of the umbrella stand.', 'The magnet from the cupboard and the long teaser could work together.', 'Combine the "Fish magnet" and the "Cat teaser", then use it on the umbrella stand.'],
       ['The front door has a keyhole.', 'Use the key from the umbrella stand.', 'Select the "Front door key" and click the front door.'],
       ['The note in the vent gave a clue to the code.', 'The study wall clock has stopped. What time does it show?', 'Enter 1025 (10:25) on the keypad.']
     ],

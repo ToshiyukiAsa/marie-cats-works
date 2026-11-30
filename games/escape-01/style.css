@@ -103,6 +103,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .symslot { width: 130px; height: 130px; border-radius: 14px; background: #2f3b52; border: 0; padding: 10px; }
 .symslot:hover { background: #3a4864; }
 .symslot svg { width: 100%; height: 100%; }
+.dial { color: #fff; font: 700 64px/1 "Consolas", "Menlo", monospace; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .2); }
+.dial:hover { filter: brightness(1.1); }
+.dial-lock { background: #8f5d35; border-color: #6e4426; }
 .sym-ok { width: 160px; margin-top: 14px; }
 
 .hint-panel { width: 640px; align-items: stretch; }
