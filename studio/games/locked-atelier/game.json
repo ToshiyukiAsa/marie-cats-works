@@ -1,0 +1,31 @@
+{
+  "id": "locked-atelier",
+  "version": "0.1.0",
+  "genre": "escape",
+  "title": {
+    "ja": "閉ざされたアトリエ",
+    "en": "The Locked Atelier"
+  },
+  "description": {
+    "ja": "猫好きの画家の部屋から脱出する短編脱出ゲーム。",
+    "en": "A short room escape from a cat-loving painter's studio."
+  },
+  "tags": [
+    "escape-room",
+    "point-and-click",
+    "puzzle"
+  ],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "status": "sample",
+  "price": "free",
+  "targets": [
+    "itch",
+    "crazygames",
+    "msstore"
+  ],
+  "contentNotes": [],
+  "credits": "Marie Cats Works (all code, art and sound generated in-engine)"
+}

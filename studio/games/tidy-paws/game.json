@@ -1,0 +1,31 @@
+{
+  "id": "tidy-paws",
+  "version": "0.1.0",
+  "genre": "task",
+  "title": {
+    "ja": "おそうじ肉球",
+    "en": "Tidy Paws"
+  },
+  "description": {
+    "ja": "道具を使い分けて部屋をピカピカにするお掃除ゲーム。",
+    "en": "A relaxing cleaning game: pick the right tool for each mess."
+  },
+  "tags": [
+    "cleaning",
+    "relaxing",
+    "casual"
+  ],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "status": "sample",
+  "price": "free",
+  "targets": [
+    "itch",
+    "crazygames",
+    "msstore"
+  ],
+  "contentNotes": [],
+  "credits": "Marie Cats Works (all code, art and sound generated in-engine)"
+}

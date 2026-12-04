@@ -1,0 +1,34 @@
+{
+  "id": "last-train",
+  "version": "0.1.0",
+  "genre": "story",
+  "title": {
+    "ja": "終電のあと",
+    "en": "After the Last Train"
+  },
+  "description": {
+    "ja": "5分で読める短編ホラー。エンディング4種。",
+    "en": "A five-minute horror short with four endings."
+  },
+  "tags": [
+    "horror",
+    "visual-novel",
+    "short"
+  ],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "status": "sample",
+  "price": "free",
+  "targets": [
+    "itch",
+    "crazygames",
+    "msstore"
+  ],
+  "contentNotes": [
+    "sudden sounds",
+    "screen shake"
+  ],
+  "credits": "Marie Cats Works (all code, art and sound generated in-engine)"
+}
